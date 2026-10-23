@@ -54,12 +54,18 @@ threegates audit examples/corebench_hard_results.csv --delta 0.05 --strata answe
 Headline result: 0 of 64 adjacent-rank pairs are design-resolvable at
 δ = 0.05.
 
+A second bundled case, `examples/gaia_results.csv` (GAIA: 37 runs, 36
+configurations, 165 tasks, difficulty-tercile stratum), reproduces the
+paper's GAIA audit the same way — headline: 0 of 35 adjacent pairs
+design-resolvable at δ = 0.05.
+
 ## Roadmap
 
 - **v0.1 (research release)** — CSV core: load/validate/audit, Gates 1–3,
   planning, Markdown/JSON reports, manifest, one end-to-end case.
 - **v0.2 (shareable release)** — self-contained interactive HTML report,
-  second bundled case (GAIA), hosted example reports.
+  hosted example reports. (The GAIA case was pulled forward into v0.1:
+  a second corpus validates the engine, not the presentation.)
 - **v0.3 (ecosystem release)** — Inspect AI / lm-evaluation-harness adapters,
   two-version comparison reports, GitHub Action.
 

@@ -4,6 +4,22 @@ All notable changes to threegates are recorded here. Bootstrap
 implementation changes are always noted (they can move intervals at the
 third decimal even with a fixed seed).
 
+## [Unreleased]
+
+- Second bundled case: GAIA (`examples/gaia_results.csv`,
+  difficulty-tercile strata), reproducing the paper's GAIA audit
+  (0/35 adjacent pairs resolvable at δ = 0.05; Gate 3 tercile: 7
+  reordered, 25 LOSO reversals). Pulled forward from v0.2 — a second
+  corpus validates the engine, not the presentation.
+- Gate 3 LOSO definition aligned exactly to the paper: the
+  leave-one-out score is the stratum-macro over the remaining strata,
+  not the size-weighted pooled mean over the remaining tasks (the two
+  coincide for two-stratum analyses; contract §3 updated). CORE
+  numbers unchanged.
+- The paper's Table 2 was corrected on the strength of this package's
+  CORE case (quartile-method standardization; stale median run cost);
+  see `tests/test_paper_numbers.py`.
+
 ## [0.1.0.dev0] — 2026-10-22
 
 - Initial build of the v0.1 research release per the statistical

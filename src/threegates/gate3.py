@@ -145,12 +145,25 @@ def audit_gate3(data: AuditData, *, strata: list[str] | None = None) -> Gate3Res
         ordered = sorted(configs, key=lambda c: pooled_ranks[c])
         adjacent = [(ordered[k], ordered[k + 1]) for k in range(len(ordered) - 1)]
         for v in strata_values:
-            keep = [t for t in data.tasks if mapping.get(t) != v]
-            sub = matrix[keep].mean(axis=1, skipna=True)
+            # LOSO score = the stratum-macro score over the remaining
+            # strata (the paper's definition: the same macro estimand
+            # family, one stratum removed) — not the pooled mean over
+            # the remaining tasks, which weights strata by size.
+            sub = {}
+            for cfg in configs:
+                per_stratum = []
+                for u in strata_values:
+                    if u == v:
+                        continue
+                    cols = [t for t in data.tasks if mapping.get(t) == u]
+                    vals = matrix.loc[cfg, cols].dropna()
+                    if len(vals):
+                        per_stratum.append(float(vals.mean()))
+                sub[cfg] = float(np.mean(per_stratum)) if per_stratum else float("nan")
             for c in configs:
-                ranges[c].append(float(sub[c]))
+                ranges[c].append(sub[c])
             for a, b in adjacent:
-                if float(sub[b]) > float(sub[a]):
+                if sub[b] > sub[a]:
                     adjacent_reversed.add(frozenset((a, b)))
         score_ranges = [
             max(v) - min(v) for v in ranges.values() if len(v) == len(strata_values)

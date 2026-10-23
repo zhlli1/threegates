@@ -152,9 +152,11 @@ For each caller-declared stratum column (paper §6):
   equally instead of by task count; report how many configurations change
   rank, the maximum rank shift, and the number of discordant pairs between
   the two orderings.
-- **Leave-one-stratum-out (LOSO)**: recompute scores dropping each stratum
-  in turn; report the per-configuration score range and how many adjacent
-  pairs reverse under some single exclusion.
+- **Leave-one-stratum-out (LOSO)**: recompute the stratum-macro score
+  with each stratum removed in turn (the macro over the remaining
+  strata — the same estimand family, not the size-weighted pooled mean
+  over the remaining tasks); report the per-configuration score range
+  and how many adjacent pairs reverse under some single exclusion.
 
 No weighting is privileged as correct; sensitivity *is* the finding.
 Strata with fewer than 5 tasks mark the affected analysis `Qualified`
