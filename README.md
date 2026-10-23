@@ -64,10 +64,16 @@ design-resolvable at δ = 0.05.
 ## Roadmap
 
 - **v0.1 (research release)** — CSV core: load/validate/audit, Gates 1–3,
-  planning, Markdown/JSON reports, manifest, one end-to-end case.
-- **v0.2 (shareable release)** — self-contained interactive HTML report,
-  hosted example reports. (The GAIA case was pulled forward into v0.1:
-  a second corpus validates the engine, not the presentation.)
+  planning, Markdown/JSON reports, manifest, end-to-end cases for both
+  of the paper's corpora, and the self-contained HTML report (the
+  `report` extra; static figures — the charts summarize values the
+  tables state exactly, so the portable file carries no
+  JavaScript-dependent content). The HTML renderer was pulled forward
+  from v0.2: the paper proposes a *reporting* standard, so the artifact
+  reviewers open should demonstrate the standard at full strength.
+- **v0.2 (shareable release)** — hosted example reports (GitHub Pages)
+  and a documentation site, built on the public v0.1 release and its
+  first round of reader feedback.
 - **v0.3 (ecosystem release)** — Inspect AI / lm-evaluation-harness adapters,
   two-version comparison reports, GitHub Action.
 

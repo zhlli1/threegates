@@ -1,11 +1,11 @@
 """The HTML report: same skeleton as the other formats, one
-self-contained file (no external requests), interactive elements
-present. Requires the report extra (jinja2 + plotly)."""
+self-contained file (no external requests), static figures embedded
+as PNG data URIs, tables sortable via a small inline script.
+Requires the report extra (jinja2)."""
 import pandas as pd
 import pytest
 
 pytest.importorskip("jinja2")
-pytest.importorskip("plotly")
 
 import threegates as tg
 
@@ -30,11 +30,7 @@ def test_html_is_a_single_document(html):
 
 
 def test_html_is_self_contained(html):
-    # No external resource loads in the document markup. (The inlined
-    # plotly.js bundle contains inert URL strings in its source — e.g.
-    # map attribution templates for chart types this report never uses;
-    # those are library data, not fetches. So script bodies are stripped
-    # before scanning for external references.)
+    # No external resource loads: figures are data URIs, CSS/JS inline.
     import re
 
     assert "<script src=" not in html
@@ -50,8 +46,9 @@ def test_html_carries_the_report_skeleton(html):
         assert marker in html
 
 
-def test_html_has_interactive_figures_and_sortable_tables(html):
-    assert "plotly" in html.lower()
+def test_html_has_static_figures_and_sortable_tables(html):
+    assert "plotly" not in html.lower()
+    assert 'src="data:image/png;base64' in html
     assert 'class="sortable"' in html
     assert "Figure 1. Rank intervals" in html
 
@@ -62,4 +59,6 @@ def test_html_writes_to_file(tmp_path):
     rep = tg.audit(tg.load_results(pd.DataFrame(rows)), delta=0.05, **FAST)
     out = tmp_path / "report.html"
     rep.to_html(out)
-    assert out.exists() and out.stat().st_size > 100_000  # plotly.js is inlined
+    # Static figures keep the portable file small (the Plotly build was
+    # ~4.9 MB for a full report; this fixture must stay well under 1 MB).
+    assert out.exists() and 10_000 < out.stat().st_size < 1_000_000

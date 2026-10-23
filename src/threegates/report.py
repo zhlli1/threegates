@@ -326,36 +326,35 @@ class AuditReport:
         return text
 
     # -- figures -----------------------------------------------------------
-    def save_figures(self, outdir: str | Path) -> list[Path]:
+    def _matplotlib_figures(self):
+        """The report's static figures, shared by save_figures (PNG files)
+        and the HTML report (base64-embedded PNGs): one visual language
+        for the paper, the files, and the web page."""
         import matplotlib
 
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
-        out = Path(outdir)
-        out.mkdir(parents=True, exist_ok=True)
-        written: list[Path] = []
-        g1 = {c.config: c for c in self.gate1.configs}
+        figures = []
         ranks = self.gate2.ranks
 
-        # Fig 1: rank intervals.
+        # Fig 1: rank intervals. Drawn as segments, not error bars: a
+        # bootstrap percentile interval need not contain the point rank
+        # (it can sit entirely on one side under heavy ties), which
+        # errorbar() rejects as a negative extent.
         fig, ax = plt.subplots(figsize=(7, max(3.0, 0.22 * len(ranks))))
         ys = np.arange(len(ranks))[::-1]
-        ax.errorbar(
-            [r.point_rank for r in ranks], ys,
-            xerr=[[r.point_rank - r.rank_lo for r in ranks],
-                  [r.rank_hi - r.point_rank for r in ranks]],
-            fmt="o", ms=3, lw=0.8,
+        ax.hlines(
+            ys, [r.rank_lo for r in ranks], [r.rank_hi for r in ranks],
+            colors="#2456a6", lw=1.2,
         )
+        ax.plot([r.point_rank for r in ranks], ys, "o", ms=3.5, color="#c0392b")
         ax.set_yticks(ys)
         ax.set_yticklabels([r.config for r in ranks], fontsize=6)
         ax.set_xlabel("Bootstrap rank (95% interval)")
         ax.set_title("Figure 1. Rank intervals")
         fig.tight_layout()
-        p = out / "fig1_rank_intervals.png"
-        fig.savefig(p, dpi=150)
-        plt.close(fig)
-        written.append(p)
+        figures.append(("fig1_rank_intervals", "Figure 1. Rank intervals", fig))
 
         # Fig 2: adjacent gaps vs MDE.
         adj = [p for p in self.gate2.adjacent_pairs() if p.mean_diff is not None]
@@ -370,7 +369,17 @@ class AuditReport:
             ax.legend()
             ax.set_title("Figure 2. Displayed gaps vs minimum detectable effects")
             fig.tight_layout()
-            p = out / "fig2_gap_vs_mde.png"
+            figures.append(("fig2_gap_vs_mde", "Figure 2. Displayed gaps vs minimum detectable effects", fig))
+        return figures
+
+    def save_figures(self, outdir: str | Path) -> list[Path]:
+        import matplotlib.pyplot as plt
+
+        out = Path(outdir)
+        out.mkdir(parents=True, exist_ok=True)
+        written: list[Path] = []
+        for stem, _title, fig in self._matplotlib_figures():
+            p = out / f"{stem}.png"
             fig.savefig(p, dpi=150)
             plt.close(fig)
             written.append(p)

@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-report = ["jinja2>=3.1", "plotly>=5.0"]  # self-contained interactive HTML report
+report = ["jinja2>=3.1"]  # self-contained HTML report (static figures; matplotlib is core)
 dev = ["pytest>=7.0"]
 
 [project.scripts]

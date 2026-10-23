@@ -6,13 +6,24 @@ third decimal even with a fixed seed).
 
 ## [Unreleased]
 
-- Self-contained interactive HTML report (`threegates[report]`,
+- Self-contained HTML report (`threegates[report]`,
   `report.to_html()`, CLI `--html`): the same report skeleton as the
-  Markdown/JSON formats, one file with inline CSS/JS, embedded Plotly
-  rank-interval and gap-vs-MDE charts, and click-to-sort tables — no
-  external requests. Pulled forward from v0.2 (the paper proposes a
-  reporting standard; the released artifact should demonstrate it at
-  full strength). v0.2 now comprises hosted examples and the docs site.
+  Markdown/JSON formats, one file with inline CSS, the report's static
+  matplotlib figures embedded as PNG data URIs, and click-to-sort
+  tables — no external requests, no JavaScript-dependent content.
+  Pulled forward from v0.2 (the paper proposes a reporting standard;
+  the released artifact should demonstrate it at full strength).
+  v0.2 now comprises hosted examples and the docs site.
+  Static rather than interactive (Plotly) figures, by decision: the
+  charts summarize values the tables state exactly, so dynamics would
+  add convenience but no information, at ~10x the file size (a full
+  report is ~0.7 MB static vs ~4.9 MB with inlined plotly.js) and with
+  silent failure wherever JavaScript does not run (email clients, PDF
+  conversion, archives). Plotly rendering is reserved for the hosted
+  v0.2 pages. The `report` extra is jinja2 only.
+- Rank-interval figures are drawn as segments rather than error bars
+  (a bootstrap percentile interval can exclude the point rank under
+  heavy ties, which error-bar extents cannot represent).
 - Second bundled case: GAIA (`examples/gaia_results.csv`,
   difficulty-tercile strata), reproducing the paper's GAIA audit
   (0/35 adjacent pairs resolvable at δ = 0.05; Gate 3 tercile: 7

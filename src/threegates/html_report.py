@@ -1,10 +1,15 @@
-"""Self-contained interactive HTML report (the `report` extra).
+"""Self-contained HTML report (the `report` extra).
 
 Renders the same report skeleton as the Markdown/JSON formats — Audit
 summary with the evidence-coverage matrix, Gates 1–3, Planning, Methods
-— as a single HTML file with inline CSS/JS and embedded Plotly charts:
-no external requests, so the file can be emailed, archived, or hosted
-as-is. Requires ``pip install threegates[report]``.
+— as a single HTML file with inline CSS, base64-embedded static charts
+(the same matplotlib figures as the paper and the PNG export), and a
+small inline script for table sorting: no external requests and no
+JavaScript-dependent content, so the file renders identically in a
+browser, an email client, a PDF conversion, or an archive. Interactive
+(Plotly) rendering is deliberately left to the hosted v0.2 pages, where
+a browser context makes dynamics usable. Requires
+``pip install threegates[report]``.
 """
 from __future__ import annotations
 
@@ -33,6 +38,8 @@ TEMPLATE = """<!DOCTYPE html>
   .NotAssessable { background: #f6e0e0; color: #8a1f1f; }
   details { margin-top: 1rem; } pre { background: #f5f6f8; padding: 1rem; overflow-x: auto; }
   .note { color: #444; font-size: .92rem; }
+  figure { margin: 1rem 0; } figure img { max-width: 100%; }
+  figcaption { color: #555; font-size: .88rem; margin-top: .3rem; }
 </style>
 </head>
 <body>
@@ -187,68 +194,46 @@ def _with_classes(rows):
     return out
 
 
-def _figures(report) -> tuple[str, str]:
-    import plotly.graph_objects as go
-    from plotly.io import to_html
+def _figures_html(report) -> tuple[str, str]:
+    """The report's static figures as base64-embedded PNGs.
 
-    ranks = report.gate2.ranks
-    fig1 = go.Figure()
-    fig1.add_trace(go.Scatter(
-        x=[r.point_rank for r in ranks],
-        y=[r.config for r in ranks],
-        error_x=dict(
-            type="data", symmetric=False,
-            array=[r.rank_hi - r.point_rank for r in ranks],
-            arrayminus=[r.point_rank - r.rank_lo for r in ranks],
-        ),
-        mode="markers", name="Rank (95% interval)",
-    ))
-    fig1.update_layout(
-        title="Figure 1. Rank intervals",
-        xaxis_title="Bootstrap rank (95% interval)",
-        yaxis=dict(autorange="reversed"),
-        height=max(320, 16 * len(ranks) + 120),
-        margin=dict(l=260, r=20, t=50, b=40),
-    )
-    html1 = to_html(fig1, full_html=False, include_plotlyjs="inline")
+    The charts summarize values that the tables state exactly, so
+    interactivity would add convenience but no information — while
+    costing ~10x the file size and failing silently wherever JavaScript
+    does not run (email clients, PDF conversion, archives).
+    """
+    import base64
+    import io as _io
 
-    adj = [p for p in report.gate2.adjacent_pairs() if p.mean_diff is not None]
-    html2 = ""
-    if adj:
-        labels = [f"{p.a} vs {p.b}" for p in adj]
-        fig2 = go.Figure()
-        fig2.add_trace(go.Bar(
-            x=labels, y=[abs(p.mean_diff) for p in adj], name="|displayed gap|",
-        ))
-        fig2.add_trace(go.Scatter(
-            x=labels, y=[p.mde for p in adj], mode="lines+markers",
-            name="MDE", line=dict(color="#c0392b"),
-        ))
-        fig2.add_hline(y=report.gate2.delta, line_dash="dash",
-                       line_color="grey", annotation_text="δ")
-        fig2.update_layout(
-            title="Figure 2. Displayed gaps vs minimum detectable effects",
-            yaxis_title="Difference",
-            xaxis=dict(showticklabels=False),
-            height=380, margin=dict(l=50, r=20, t=50, b=30),
+    import matplotlib.pyplot as plt
+
+    rendered: dict[str, str] = {}
+    for stem, title, fig in report._matplotlib_figures():
+        buf = _io.BytesIO()
+        fig.savefig(buf, format="png", dpi=150)
+        plt.close(fig)
+        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        rendered[stem] = (
+            f'<figure><img src="data:image/png;base64,{b64}" '
+            f'alt="{title}"><figcaption>{title}</figcaption></figure>'
         )
-        html2 = to_html(fig2, full_html=False, include_plotlyjs=False)
-    return html1, html2
+    return (
+        rendered.get("fig1_rank_intervals", ""),
+        rendered.get("fig2_gap_vs_mde", ""),
+    )
 
 
 def render_html(report) -> str:
     """Render an AuditReport as one self-contained HTML document."""
     try:
-        import jinja2  # noqa: F401
-        import plotly  # noqa: F401
+        import jinja2
     except ImportError as exc:  # pragma: no cover
         raise ImportError(
             "the HTML report needs the 'report' extra: "
             "pip install threegates[report]"
         ) from exc
-    import jinja2
 
-    fig1, fig2 = _figures(report)
+    fig1, fig2 = _figures_html(report)
     d = report.to_dict()
     g1 = d["gate1"]
     g1["status_class"] = _status_class(g1["status"])
