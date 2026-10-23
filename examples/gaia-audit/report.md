@@ -2,7 +2,7 @@
 
 **Headline: 0 of 35 adjacent-rank pairs are design-resolvable at delta = 0.05.**
 
-Audit status: **Qualified** · tool 0.1.0.dev0 · contract 1.0 · 2026-10-23T03:45:31.127051+00:00
+Audit status: **Qualified** · tool 0.1.0.dev0 · contract 1.0 · 2026-10-23T03:56:19.193288+00:00
 
 ## Audit summary — evidence coverage
 

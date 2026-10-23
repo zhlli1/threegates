@@ -23,6 +23,8 @@ reported as *not measured* rather than as zero.
 ```bash
 pip install threegates
 threegates audit results.csv --delta 0.05 --strata answer_type --out report/
+pip install "threegates[report]"   # adds the self-contained HTML report
+threegates audit results.csv --delta 0.05 --strata answer_type --html --out report/
 ```
 
 ```python

@@ -184,6 +184,15 @@ class AuditReport:
     def pairs_frame(self) -> pd.DataFrame:
         return self.gate2.pairs_frame()
 
+    def to_html(self, path: str | Path | None = None) -> str:
+        """Self-contained interactive HTML report (needs the report extra)."""
+        from .html_report import render_html
+
+        text = render_html(self)
+        if path is not None:
+            Path(path).write_text(text, encoding="utf-8")
+        return text
+
     # -- markdown -------------------------------------------------------------
     def to_markdown(self, path: str | Path | None = None) -> str:
         g1, g2, g3 = self.gate1, self.gate2, self.gate3

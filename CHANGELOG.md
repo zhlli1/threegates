@@ -6,6 +6,13 @@ third decimal even with a fixed seed).
 
 ## [Unreleased]
 
+- Self-contained interactive HTML report (`threegates[report]`,
+  `report.to_html()`, CLI `--html`): the same report skeleton as the
+  Markdown/JSON formats, one file with inline CSS/JS, embedded Plotly
+  rank-interval and gap-vs-MDE charts, and click-to-sort tables — no
+  external requests. Pulled forward from v0.2 (the paper proposes a
+  reporting standard; the released artifact should demonstrate it at
+  full strength). v0.2 now comprises hosted examples and the docs site.
 - Second bundled case: GAIA (`examples/gaia_results.csv`,
   difficulty-tercile strata), reproducing the paper's GAIA audit
   (0/35 adjacent pairs resolvable at δ = 0.05; Gate 3 tercile: 7

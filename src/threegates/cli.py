@@ -34,6 +34,9 @@ def main(argv: list[str] | None = None) -> int:
     p_audit.add_argument("--seed", type=int, default=20261020)
     p_audit.add_argument("--out", default="threegates-report",
                          help="output directory")
+    p_audit.add_argument("--html", action="store_true",
+                         help="also write a self-contained report.html "
+                              "(requires the report extra)")
 
     p_plan = sub.add_parser("plan", help="price resolution of delta from a pilot CSV")
     p_plan.add_argument("input", help="pilot results CSV")
@@ -70,8 +73,12 @@ def main(argv: list[str] | None = None) -> int:
             json.dumps(report.manifest(), indent=2), encoding="utf-8"
         )
         figs = report.save_figures(out / "figures")
+        wrote = f"{out}/report.md, audit.json, pairs.csv, manifest.json"
+        if args.html:
+            report.to_html(out / "report.html")
+            wrote += ", report.html"
         print(f"Headline: {report.headline}.")
-        print(f"Wrote {out}/report.md, audit.json, pairs.csv, manifest.json"
+        print(f"Wrote {wrote}"
               + (f" and {len(figs)} figure(s)." if figs else "."))
         return 0
 
