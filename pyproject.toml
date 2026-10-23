@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "threegates"
+version = "0.1.0.dev0"
+description = "Statistical auditing for AI agent evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Zhi Li" }]
+keywords = ["agent evaluation", "benchmark auditing", "leaderboard", "statistics", "reproducibility"]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+report-html = ["jinja2>=3.1", "plotly>=5.0"]  # reserved for the v0.2 interactive HTML report
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+threegates = "threegates.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/OWNER/threegates"
+Paper = "https://example.org/three-gates-applied"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

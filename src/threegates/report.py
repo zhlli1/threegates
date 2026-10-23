@@ -1,0 +1,368 @@
+"""The audit report: coverage matrix, manifest, JSON / Markdown / figures.
+
+Report skeleton (all formats): Audit summary (headline verdict + evidence
+coverage matrix) / Gate 1 / Gate 2 / Gate 3 / Planning / Methods &
+assumptions.
+"""
+from __future__ import annotations
+
+import json
+import platform
+import sys
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from . import CONTRACT_VERSION, __version__
+from .data import AuditData
+from .gate1 import Gate1Result
+from .gate2 import Gate2Result
+from .gate3 import Gate3Result
+from .planning import PlanningResult
+from .status import Status, worst
+
+REPRODUCIBILITY_LEVEL = (
+    "same inputs + same versions + same seed -> outputs agreeing within "
+    "floating-point tolerance; bit-for-bit identity across environments "
+    "is not promised (contract §7)"
+)
+
+
+def _md_cell(text: str) -> str:
+    """Escape a value for a Markdown table cell (config names may
+    legitimately contain '|', e.g. 'Agent | model | args')."""
+    return str(text).replace("|", "\\|")
+
+
+def _clean(obj):
+    if isinstance(obj, dict):
+        return {k: _clean(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_clean(v) for v in obj]
+    if isinstance(obj, (np.floating,)):
+        v = float(obj)
+        return None if np.isnan(v) else v
+    if isinstance(obj, (np.integer,)):
+        return int(obj)
+    if isinstance(obj, (np.bool_,)):
+        return bool(obj)
+    if isinstance(obj, float) and np.isnan(obj):
+        return None
+    if isinstance(obj, Status):
+        return str(obj)
+    return obj
+
+
+@dataclass
+class CoverageRow:
+    dimension: str
+    status: Status
+    handling: str
+
+    def to_dict(self) -> dict:
+        return {
+            "dimension": self.dimension,
+            "status": str(self.status),
+            "handling": self.handling,
+        }
+
+
+def coverage_matrix(data: AuditData, gate1: Gate1Result) -> list[CoverageRow]:
+    """Evidence coverage, kept separate from analysis capability (§5)."""
+    if gate1.n_replicated == 0:
+        run_row = CoverageRow(
+            "Run-to-run variability", Status.NOT_ASSESSABLE,
+            "not measured — no replicated configuration in the input; "
+            "never estimated as zero",
+        )
+    elif gate1.n_replicated == 1:
+        run_row = CoverageRow(
+            "Run-to-run variability", Status.QUALIFIED,
+            "bounded by a single replicated configuration, not estimated "
+            "across configurations",
+        )
+    else:
+        run_row = CoverageRow(
+            "Run-to-run variability", Status.SUPPORTED,
+            f"estimated from {gate1.n_replicated} replicated configurations",
+        )
+    return [
+        CoverageRow(
+            "Task-level uncertainty", Status.SUPPORTED,
+            "bootstrap intervals over the task universe; the released task "
+            "set itself is a census (exact). Intervals are lower bounds "
+            "under the stated task-population assumption",
+        ),
+        run_row,
+        CoverageRow(
+            "Representativeness for the target scenario", Status.QUALIFIED,
+            "declared scope only; cannot be established from a results "
+            "file and is not extrapolated automatically",
+        ),
+        CoverageRow(
+            "Judge / prompt / protocol sensitivity", Status.NOT_ASSESSABLE,
+            "not measured — a single-protocol results file contains no "
+            "variant experiments",
+        ),
+    ]
+
+
+@dataclass
+class AuditReport:
+    data: AuditData
+    gate1: Gate1Result
+    gate2: Gate2Result
+    gate3: Gate3Result
+    planning: PlanningResult | None
+    coverage: list[CoverageRow]
+    params: dict
+    created_at: str = field(
+        default_factory=lambda: datetime.now(timezone.utc).isoformat()
+    )
+
+    # -- aggregate views ---------------------------------------------------
+    @property
+    def status(self) -> Status:
+        return worst(self.gate1.status, self.gate2.status, self.gate3.status)
+
+    @property
+    def headline(self) -> str:
+        g2 = self.gate2
+        return (
+            f"{g2.n_adjacent_resolvable} of {g2.n_adjacent} adjacent-rank "
+            f"pairs are design-resolvable at delta = {g2.delta}"
+        )
+
+    def manifest(self) -> dict:
+        return {
+            "tool": "threegates",
+            "tool_version": __version__,
+            "contract_version": CONTRACT_VERSION,
+            "created_at": self.created_at,
+            "input_sha256": self.data.input_sha256,
+            "input_source": self.data.source_path,
+            "python_version": platform.python_version(),
+            "platform": sys.platform,
+            "dependencies": {
+                "numpy": np.__version__,
+                "pandas": pd.__version__,
+            },
+            "parameters": self.params,
+            "data_summary": self.data.missingness_summary(),
+            "modules": {
+                "gate1": True,
+                "gate2": True,
+                "gate3": bool(self.data.strata),
+                "planning": self.planning is not None,
+            },
+            "data_license": None,
+            "reproducibility_level": REPRODUCIBILITY_LEVEL,
+        }
+
+    # -- serialization ------------------------------------------------------
+    def to_dict(self) -> dict:
+        return _clean({
+            "headline": self.headline,
+            "status": str(self.status),
+            "coverage": [c.to_dict() for c in self.coverage],
+            "gate1": self.gate1.to_dict(),
+            "gate2": self.gate2.to_dict(),
+            "gate3": self.gate3.to_dict(),
+            "planning": self.planning.to_dict() if self.planning else None,
+            "manifest": self.manifest(),
+        })
+
+    def to_json(self, path: str | Path | None = None) -> str:
+        text = json.dumps(self.to_dict(), indent=2, ensure_ascii=False)
+        if path is not None:
+            Path(path).write_text(text, encoding="utf-8")
+        return text
+
+    def pairs_frame(self) -> pd.DataFrame:
+        return self.gate2.pairs_frame()
+
+    # -- markdown -------------------------------------------------------------
+    def to_markdown(self, path: str | Path | None = None) -> str:
+        g1, g2, g3 = self.gate1, self.gate2, self.gate3
+        lines: list[str] = []
+        lines.append("# threegates audit report")
+        lines.append("")
+        lines.append(f"**Headline: {self.headline}.**")
+        lines.append("")
+        lines.append(f"Audit status: **{self.status}** · "
+                     f"tool {__version__} · contract {CONTRACT_VERSION} · "
+                     f"{self.created_at}")
+        lines.append("")
+        lines.append("## Audit summary — evidence coverage")
+        lines.append("")
+        lines.append("| Evidence dimension | Status | How this report handles it |")
+        lines.append("|---|---|---|")
+        for row in self.coverage:
+            lines.append(f"| {row.dimension} | {row.status} | {row.handling} |")
+        lines.append("")
+        lines.append("Coverage dimensions are evidence categories, not additive "
+                     "error components; they are never merged into a single "
+                     "reliability score.")
+        lines.append("")
+        lines.append("## Gate 1 — Reliability of the score")
+        lines.append("")
+        lines.append(f"Replication census: {g1.n_replicated} of {g1.n_configs} "
+                     f"configurations replicated. Median 95% interval width: "
+                     f"{g1.median_ci_width:.3f}. Gate status: **{g1.status}**.")
+        lines.append("")
+        lines.append("| Config | Score | 95% interval | Width | Runs | Status |")
+        lines.append("|---|---|---|---|---|---|")
+        for c in g1.configs:
+            lines.append(
+                f"| {_md_cell(c.config)} | {c.score:.3f} | [{c.ci_lo:.3f}, {c.ci_hi:.3f}] "
+                f"| {c.ci_width:.3f} | {c.n_runs} | {c.status} |"
+            )
+        lines.append("")
+        lines.append("## Gate 2 — Robustness of the ranking")
+        lines.append("")
+        lines.append(
+            f"At δ = {g2.delta}: {g2.n_adjacent_resolvable} of {g2.n_adjacent} "
+            f"adjacent pairs design-resolvable ({g2.n_pairs_resolvable} of "
+            f"{len(g2.pairs)} pairs overall). Median MDE {g2.median_mde:.3f}; "
+            f"median bootstrap rank interval spans {g2.median_rank_width:.0f} "
+            f"positions; median adjacent reversal probability "
+            f"{g2.median_reversal_probability:.2f}. Gate status: **{g2.status}**."
+        )
+        lines.append("")
+        lines.append("| Adjacent pair | Diff | 95% interval | P(A>B) tasks | σ_d | MDE | Resolvable | Reversal p | Status |")
+        lines.append("|---|---|---|---|---|---|---|---|---|")
+        for p in g2.adjacent_pairs():
+            pair_name = f"{_md_cell(p.a)} vs {_md_cell(p.b)}"
+            if p.mean_diff is None:
+                lines.append(f"| {pair_name} | — | — | — | — | — | — | — | {p.status} |")
+            else:
+                lines.append(
+                    f"| {pair_name} | {p.mean_diff:+.3f} | "
+                    f"[{p.ci_lo:+.3f}, {p.ci_hi:+.3f}] | {p.win_share:.2f} | "
+                    f"{p.sigma_d:.3f} | {p.mde:.3f} | "
+                    f"{'yes' if p.resolvable else 'no'} | "
+                    f"{p.reversal_probability:.2f} | {p.status} |"
+                )
+        lines.append("")
+        lines.append("Win shares are shares of shared tasks; the bootstrap "
+                     "share (in audit.json) is the fraction of resamples in "
+                     "which the first configuration's mean exceeds the "
+                     "second's — a bootstrap share, not a posterior "
+                     "probability. Design-resolvability is a property of "
+                     "the design at α = 0.05 and 80% power, not a guarantee "
+                     "about the realized data.")
+        lines.append("")
+        lines.append("## Gate 3 — Validity for the decision")
+        lines.append("")
+        if not g3.strata:
+            lines.append(f"Gate status: **{g3.status}** — no stratum columns "
+                         "were declared, so what the headline averages over "
+                         "cannot be audited from this input.")
+        for s in g3.strata:
+            lines.append(
+                f"**{s.column}** (status {s.status}): re-declaring the estimand "
+                f"as the stratum-macro average reorders {s.n_reordered} "
+                f"configurations (max shift {s.max_shift}; "
+                f"{s.n_discordant_pairs} discordant pairs). Leave-one-stratum-out "
+                f"moves the median configuration's score across a range of "
+                f"{s.loso_median_score_range:.3f} and reverses "
+                f"{s.loso_adjacent_reversals} adjacent pairs under some single "
+                "exclusion. No weighting is privileged as correct; the "
+                "sensitivity is the finding."
+            )
+            lines.append("")
+        if self.planning is not None:
+            pl = self.planning
+            lines.append("## Planning — the cost of resolution (scenario analysis)")
+            lines.append("")
+            if pl.tasks_required:
+                lines.append(
+                    f"Resolving δ = {pl.delta} at 80% power requires ≈"
+                    f"{pl.tasks_required['median']:,.0f} tasks at the median "
+                    f"adjacent-pair σ_d ({pl.sigma_d_quartiles[1]:.3f}; IQR "
+                    f"{pl.sigma_d_quartiles[0]:.3f}–{pl.sigma_d_quartiles[2]:.3f})."
+                )
+            if pl.total_cost is not None:
+                lines.append(
+                    f"At the declared unit cost: ≈${pl.total_cost:,.0f} total "
+                    f"(≈${pl.incremental_cost:,.0f} incremental beyond the "
+                    "current design), order-of-magnitude only."
+                )
+            else:
+                lines.append("Costs are **Not Assessable** from this input "
+                             "(see planning notes in audit.json); task counts "
+                             "only, no figure fabricated.")
+            lines.append("")
+            lines.append("Assumptions: " + "; ".join(pl.assumptions) + ".")
+            lines.append("")
+        lines.append("## Methods & assumptions")
+        lines.append("")
+        lines.append(
+            "Task-level cluster bootstrap (tasks resampled, all runs of a "
+            "task carried together), percentile intervals, seed and resample "
+            "count recorded in manifest.json. Intervals concern the task "
+            "universe; the released task set itself is a census. Full "
+            "statement: docs/statistical-contract.md and "
+            "docs/assumptions.md. This report's manifest (audit.json) "
+            "records input hash, versions, parameters and data summary — "
+            "hashes and metadata only, no raw results."
+        )
+        lines.append("")
+        text = "\n".join(lines)
+        if path is not None:
+            Path(path).write_text(text, encoding="utf-8")
+        return text
+
+    # -- figures -----------------------------------------------------------
+    def save_figures(self, outdir: str | Path) -> list[Path]:
+        import matplotlib
+
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+
+        out = Path(outdir)
+        out.mkdir(parents=True, exist_ok=True)
+        written: list[Path] = []
+        g1 = {c.config: c for c in self.gate1.configs}
+        ranks = self.gate2.ranks
+
+        # Fig 1: rank intervals.
+        fig, ax = plt.subplots(figsize=(7, max(3.0, 0.22 * len(ranks))))
+        ys = np.arange(len(ranks))[::-1]
+        ax.errorbar(
+            [r.point_rank for r in ranks], ys,
+            xerr=[[r.point_rank - r.rank_lo for r in ranks],
+                  [r.rank_hi - r.point_rank for r in ranks]],
+            fmt="o", ms=3, lw=0.8,
+        )
+        ax.set_yticks(ys)
+        ax.set_yticklabels([r.config for r in ranks], fontsize=6)
+        ax.set_xlabel("Bootstrap rank (95% interval)")
+        ax.set_title("Figure 1. Rank intervals")
+        fig.tight_layout()
+        p = out / "fig1_rank_intervals.png"
+        fig.savefig(p, dpi=150)
+        plt.close(fig)
+        written.append(p)
+
+        # Fig 2: adjacent gaps vs MDE.
+        adj = [p for p in self.gate2.adjacent_pairs() if p.mean_diff is not None]
+        if adj:
+            fig, ax = plt.subplots(figsize=(8, 3.5))
+            x = np.arange(len(adj))
+            ax.bar(x, [abs(p.mean_diff) for p in adj], label="|displayed gap|")
+            ax.plot(x, [p.mde for p in adj], "r.-", label="MDE")
+            ax.axhline(self.gate2.delta, ls="--", c="grey", label="δ")
+            ax.set_xlabel("Adjacent pair (in published order)")
+            ax.set_ylabel("Difference")
+            ax.legend()
+            ax.set_title("Figure 2. Displayed gaps vs minimum detectable effects")
+            fig.tight_layout()
+            p = out / "fig2_gap_vs_mde.png"
+            fig.savefig(p, dpi=150)
+            plt.close(fig)
+            written.append(p)
+        return written
