@@ -8,10 +8,15 @@ bit-exact agreement impossible:
   paper's scripts, different consumption order);
 - median rank width: the tool assigns average ranks under ties, the
   paper's scripts used argsort positions (24.5 vs 23);
-- planning Q3 / total cost: the paper's Table 2 used a rounded unit cost
-  (≈$1.15) and a Q3 sigma_d (0.538) that differs from its own pair table
-  (0.527, reproduced exactly here); the tool prices from the data under
-  the contract's documented definition (median unit cost $1.21).
+- planning costs are order-of-magnitude figures rounded to the nearest
+  thousand in the paper.
+
+Correction note (2026-10-22): this case originally exposed two paper
+errors — Table 2's Q3 sigma_d had been computed with an
+exclusive-interpolation quantile (0.538) against the pipeline's linear
+convention (0.527), and its unit cost was stale from an earlier
+extraction ($51.59/run vs the final data's $54.49). The paper was
+corrected to the values asserted here; the tool never changed.
 """
 from pathlib import Path
 
@@ -71,9 +76,9 @@ def test_planning_headline(report):
     tasks = pl.tasks_required
     assert tasks["q1"] == pytest.approx(498, abs=10)
     assert tasks["median"] == pytest.approx(713, abs=15)
-    assert tasks["q3"] == pytest.approx(908, abs=45)  # see module docstring
-    assert pl.total_cost == pytest.approx(53_000, abs=4_000)
-    assert pl.incremental_cost == pytest.approx(50_000, abs=4_000)
+    assert tasks["q3"] == pytest.approx(873, abs=15)
+    assert pl.total_cost == pytest.approx(56_000, abs=3_000)
+    assert pl.incremental_cost == pytest.approx(53_000, abs=3_000)
 
 
 def test_planning_relative_delta(report):
