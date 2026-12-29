@@ -225,3 +225,24 @@ explicit opt-in). The promised reproducibility level is: *same inputs +
 same versions + same seed → outputs agreeing within floating-point
 tolerance*. Fixed seeds do not guarantee bit-for-bit identity across
 dependency or numerical-library versions.
+
+
+## 8. Claim-licensing layer (paper §2.4, added 2026-12-28)
+
+The licensing layer changes no statistic above; it maps computed
+quantities to permitted claims. Levels Observed → Statistical →
+Practical → Generalizable → Decision-relevant, each licensed only if
+every necessary condition at that level and below holds; failure demotes
+mechanically to the strongest licensed level, whose fallback sentence
+the report states. Statistical evidence (interval excludes zero) and
+practical superiority (LCB95(Δ) > δ) are separate judgments; an
+interval excluding zero with LCB95 ≤ δ licenses only a
+design-conditional nonzero difference. MDE ≤ δ is a retrospective
+design condition, never superiority evidence. Generalizable requires
+sensitivity evidence (stratum-macro re-declaration computed by the tool
+when strata are declared, else an explicit caller declaration);
+Decision-relevant additionally requires caller-declared target
+estimand, external validation, and failure-cost statement. Anchor
+groups follow the paper §7 rule and are descriptive only. Rank
+intervals use a declared tie convention: stable (default; most
+favorable to the displayed ordering), midrank, or random.

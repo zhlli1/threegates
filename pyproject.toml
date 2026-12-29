@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "threegates"
-version = "0.1.0.dev0"
-description = "Statistical auditing for AI agent evaluation."
+version = "0.1.0"
+description = "Evidence-to-claim framework for trustworthy AI agent evaluation: claim licensing, fallback conclusions, and conditional pricing of resolution."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Zhi Li" }]
-keywords = ["agent evaluation", "benchmark auditing", "leaderboard", "statistics", "reproducibility"]
+keywords = ["agent evaluation", "claim licensing", "benchmark auditing", "leaderboard", "statistics", "reproducibility"]
 dependencies = [
     "numpy>=1.24",
     "pandas>=2.0",

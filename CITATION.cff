@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use threegates, please cite the software and the paper."
+title: "threegates: An Evidence-to-Claim Framework for Trustworthy AI Agent Evaluation"
+authors:
+  - family-names: Li
+    given-names: Zhi
+version: 0.1.0
+date-released: 2026-12-28
+license: MIT
+repository-code: "https://github.com/OWNER/threegates"
+references:
+  - type: article
+    title: "Three Gates, Applied: An Empirical Audit of a Public Agent Leaderboard"
+    authors:
+      - family-names: Li
+        given-names: Zhi
+    year: 2027

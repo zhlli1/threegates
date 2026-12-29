@@ -19,7 +19,7 @@ def _parse_strata(value: str | None) -> list[str] | None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="threegates",
-        description="Statistical auditing for AI agent evaluation.",
+        description="Evidence-to-claim framework for trustworthy AI agent evaluation: which claims the evidence licenses, and what to report when it does not.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -34,6 +34,19 @@ def main(argv: list[str] | None = None) -> int:
     p_audit.add_argument("--seed", type=int, default=20261020)
     p_audit.add_argument("--out", default="threegates-report",
                          help="output directory")
+    p_audit.add_argument("--tie-handling", choices=["stable", "midrank", "random"],
+                         default="stable",
+                         help="rank tie convention (stable = ordinal, headline "
+                              "order, most favorable to the displayed ordering)")
+    p_audit.add_argument("--target-estimand", default=None,
+                         help="declared target estimand (Gate 3 / Decision-relevant)")
+    p_audit.add_argument("--external-validation", action="store_true",
+                         help="declare external/held-out validation exists")
+    p_audit.add_argument("--failure-costs", action="store_true",
+                         help="declare a failure-cost statement exists")
+    p_audit.add_argument("--sensitivity-robust", action="store_true",
+                         help="declare sensitivity robustness (Generalizable); "
+                              "computed from strata when declared")
     p_audit.add_argument("--html", action="store_true",
                          help="also write a self-contained report.html "
                               "(requires the report extra)")
@@ -63,6 +76,11 @@ def main(argv: list[str] | None = None) -> int:
             n_boot=args.n_boot,
             seed=args.seed,
             cost_semantics=args.cost_semantics,
+            tie_handling=args.tie_handling,
+            sensitivity_robust=True if args.sensitivity_robust else None,
+            target_estimand=args.target_estimand,
+            external_validation=True if args.external_validation else None,
+            failure_costs=True if args.failure_costs else None,
         )
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)

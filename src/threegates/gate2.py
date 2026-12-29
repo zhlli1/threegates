@@ -1,9 +1,13 @@
-"""Gate 2 — robustness of the ranking (contract §3, Gate 2).
+"""Gate 2 — robustness of the ranking (contract §3, Gate 2; paper §2.2).
 
-Five quantities per pair, defined and reported separately: estimated
-difference, difference interval, win shares, bootstrap share, and
-design-resolvability (MDE <= delta). Plus bootstrap rank intervals and
-adjacent-pair reversal probabilities.
+Per pair, reported separately: estimated difference, difference interval,
+win shares, bootstrap share, retrospective design-resolvability
+(MDE <= delta; a design condition, never superiority evidence),
+statistical evidence (interval excludes zero) judged separately from
+practical superiority (LCB95 > delta), and the licensed claim level
+(paper §2.4). Plus bootstrap rank intervals under a declared tie
+convention, adjacent reversal probabilities, and descriptive anchor
+groups (paper §7).
 """
 from __future__ import annotations
 
@@ -15,6 +19,7 @@ import pandas as pd
 
 from .data import AuditData
 from .stats import DEFAULT_N_BOOT, DEFAULT_SEED, mde, percentile_interval
+from .licensing import license_pair
 from .status import Note, Status
 
 MIN_SHARED_TASKS = 10  # [tool rule] contract §3, Gate 2
@@ -38,6 +43,12 @@ class PairResult:
     resolvable: bool | None
     adjacent: bool = False
     reversal_probability: float | None = None
+    statistical_evidence: bool | None = None
+    practical_superiority: bool | None = None
+    licensed_level: str = "Observed"
+    winner: str | None = None
+    fallback: str = ""
+    missing_for_next_level: str | None = None
     status: Status = Status.SUPPORTED
 
     def to_dict(self) -> dict:
@@ -45,7 +56,9 @@ class PairResult:
             "a", "b", "n_shared", "mean_diff", "ci_lo", "ci_hi",
             "ci_excludes_zero", "win_share", "tie_share", "loss_share",
             "bootstrap_share_a_gt_b", "sigma_d", "mde", "resolvable",
-            "adjacent", "reversal_probability",
+            "adjacent", "reversal_probability", "statistical_evidence",
+            "practical_superiority", "licensed_level", "winner",
+            "fallback", "missing_for_next_level",
         )}
         d["status"] = str(self.status)
         return d
@@ -57,6 +70,7 @@ class RankResult:
     point_rank: int
     rank_lo: float
     rank_hi: float
+    group: int | None = None
 
     @property
     def rank_width(self) -> float:
@@ -69,6 +83,7 @@ class RankResult:
             "rank_lo": self.rank_lo,
             "rank_hi": self.rank_hi,
             "rank_width": self.rank_width,
+            "group": self.group,
         }
 
 
@@ -85,6 +100,8 @@ class Gate2Result:
     median_rank_width: float
     median_reversal_probability: float
     status: Status
+    tie_handling: str = "stable"
+    groups: list[list[str]] = field(default_factory=list)
     notes: list[Note] = field(default_factory=list)
 
     def pairs_frame(self) -> pd.DataFrame:
@@ -104,6 +121,12 @@ class Gate2Result:
             "median_mde": self.median_mde,
             "median_rank_width": self.median_rank_width,
             "median_reversal_probability": self.median_reversal_probability,
+            "tie_handling": self.tie_handling,
+            "groups": self.groups,
+            "group_status": ("descriptive summaries of observed uncertainty; "
+                             "not equivalence classes, not simultaneous "
+                             "confidence sets; a boundary does not establish "
+                             "that every cross-group pair differs"),
             "ranks": [r.to_dict() for r in self.ranks],
             "adjacent_pairs": [p.to_dict() for p in self.adjacent_pairs()],
             "notes": [n.to_dict() for n in self.notes],
@@ -124,13 +147,76 @@ def _average_ranks(scores: np.ndarray) -> np.ndarray:
     return ranks
 
 
+TIE_HANDLING = ("stable", "midrank", "random")
+
+
+def _ranks_for(scores: np.ndarray, appearance_order: np.ndarray,
+               tie_handling: str, rng: np.random.Generator) -> np.ndarray:
+    """Ranks (1=best) under a tie convention (paper §3.3).
+
+    stable: ordinal ranks, ties broken by headline/appearance order — the
+    convention most favorable to the displayed ordering. midrank: ties
+    share their average rank. random: ties broken uniformly at random.
+    NaN scores rank last (stable/midrank by appearance among NaNs).
+    """
+    filled = np.where(np.isnan(scores), -np.inf, scores)
+    if tie_handling == "midrank":
+        return _average_ranks(filled)
+    if tie_handling == "random":
+        key = filled + rng.random(len(scores)) * 1e-9
+        order = np.argsort(-key, kind="stable")
+    else:  # stable
+        order = np.lexsort((appearance_order, -filled))
+    ranks = np.empty(len(scores), dtype=float)
+    ranks[order] = np.arange(1, len(scores) + 1)
+    return ranks
+
+
+def anchor_groups(ordering: list[str], ranks: list[RankResult],
+                  pairs: list[PairResult]) -> list[list[str]]:
+    """Descriptive anchor groups (paper §7): sort by headline score; the
+    highest ungrouped config anchors; each subsequent config joins while
+    its rank interval overlaps the anchor's AND its paired-difference
+    interval against the anchor includes zero. First failure anchors the
+    next group. Descriptive only — not equivalence classes."""
+    rank_by = {r.config: r for r in ranks}
+    pair_by = {frozenset((p.a, p.b)): p for p in pairs}
+    groups: list[list[str]] = []
+    i = 0
+    while i < len(ordering):
+        anchor = ordering[i]
+        group = [anchor]
+        j = i + 1
+        while j < len(ordering):
+            cfg = ordering[j]
+            ra, rc = rank_by[anchor], rank_by[cfg]
+            overlaps = rc.rank_lo <= ra.rank_hi and ra.rank_lo <= rc.rank_hi
+            pair = pair_by.get(frozenset((anchor, cfg)))
+            includes_zero = (pair is not None and pair.ci_lo is not None
+                             and pair.ci_lo <= 0 <= pair.ci_hi)
+            if overlaps and includes_zero:
+                group.append(cfg)
+                j += 1
+            else:
+                break
+        groups.append(group)
+        i = j
+    for gi, group in enumerate(groups, start=1):
+        for cfg in group:
+            rank_by[cfg].group = gi
+    return groups
+
+
 def audit_gate2(
     data: AuditData,
     *,
     delta: float = 0.05,
     n_boot: int = DEFAULT_N_BOOT,
     seed: int = DEFAULT_SEED,
+    tie_handling: str = "stable",
 ) -> Gate2Result:
+    if tie_handling not in TIE_HANDLING:
+        raise ValueError(f"tie_handling must be one of {TIE_HANDLING}")
     rng = np.random.default_rng(seed)
     matrix = data.task_score_matrix()
     configs = data.configs
@@ -161,7 +247,13 @@ def audit_gate2(
         sampled = values[:, task_idx[b]]
         with np.errstate(invalid="ignore"):
             boot_means[b] = np.nanmean(sampled, axis=1)
-    boot_ranks = np.apply_along_axis(_average_ranks, 1, boot_means)
+    # Stable tie-break follows the headline (point) ordering, so bootstrap
+    # ties preserve the displayed order — the paper's convention (§3.3).
+    appearance_order = np.array([point_rank[c] for c in configs])
+    boot_ranks = np.vstack([
+        _ranks_for(boot_means[b], appearance_order, tie_handling, rng)
+        for b in range(n_boot)
+    ])
     rank_results: list[RankResult] = []
     for i, cfg in enumerate(configs):
         lo, hi = percentile_interval(boot_ranks[:, i])
@@ -222,6 +314,15 @@ def audit_gate2(
             status=Status.SUPPORTED,
         ))
 
+    for p in pairs:
+        lic = license_pair(p, delta=delta)
+        p.statistical_evidence = lic.statistical_evidence
+        p.practical_superiority = lic.practical_superiority
+        p.licensed_level = lic.level
+        p.winner = lic.winner
+        p.fallback = lic.fallback
+        p.missing_for_next_level = lic.missing_for_next_level
+    groups = anchor_groups(ordering, rank_results, pairs)
     adjacent = [p for p in pairs if p.adjacent]
     assessable_adjacent = [p for p in adjacent if p.status == Status.SUPPORTED]
     # The headline MDE summary is over adjacent pairs (the paper's usage);
@@ -235,6 +336,13 @@ def audit_gate2(
             f"{n_not_assessable} pair(s) share fewer than {MIN_SHARED_TASKS} "
             "tasks and are Not Assessable (contract §3, Gate 2 tool rule)",
         ))
+    notes.append(Note(
+        "info",
+        f"rank intervals/reversals use tie_handling={tie_handling!r}; "
+        "'stable' (ordinal, headline order) is the convention most "
+        "favorable to the displayed ordering (paper §3.3); 'midrank' and "
+        "'random' are neutral conventions.",
+    ))
     notes.append(Note(
         "info",
         "pairwise results are descriptive reporting with uncertainty; no "
@@ -255,5 +363,7 @@ def audit_gate2(
         median_rank_width=float(np.median([r.rank_width for r in rank_results])),
         median_reversal_probability=float(np.median(revs)) if revs else float("nan"),
         status=status,
+        tie_handling=tie_handling,
+        groups=groups,
         notes=notes,
     )

@@ -1,4 +1,8 @@
-"""Planning — scenario analysis under stated assumptions (contract §6).
+"""Planning — conditional pricing of resolution (contract §6; paper §7).
+
+Retrospective, conditional estimates under the task-resampling estimand
+at realized variance and recorded costs: representative design
+estimates, not required budgets or per-pair guarantees.
 
 NOT an optimal-design oracle: outputs carry their assumptions, are gated
 on them, and refuse deterministic cost conclusions the input cannot
@@ -15,7 +19,7 @@ from .stats import required_tasks
 from .status import Note, Status
 
 ASSUMPTIONS = [
-    "sigma_d is estimable from the pilot's paired differences and carries to future tasks",
+    "conditional on realized sigma_d structure unchanged as tasks are added (task-resampling estimand)",
     "future tasks are comparable to the pilot's task population",
     "costs extrapolate at the declared unit price (order-of-magnitude only)",
     "task dependence is not severe enough to break the normal-approximation calculation",

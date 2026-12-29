@@ -4,6 +4,22 @@ All notable changes to threegates are recorded here. Bootstrap
 implementation changes are always noted (they can move intervals at the
 third decimal even with a fixed seed).
 
+## [0.1.0] — 2026-12-28
+
+- Aligned with the revised paper (evidence-to-claim positioning):
+  claim-licensing five-level output per pair (Observed / Statistical /
+  Practical / Generalizable / Decision-relevant) with mechanical
+  demotion and fallback sentences; statistical evidence judged
+  separately from practical superiority (LCB95 > δ; crossing-δ demotes
+  to design-conditional nonzero difference); descriptive anchor groups
+  (paper §7 rule; CORE 6 groups, GAIA 7); tie-handling options
+  (stable default — most favorable to the displayed ordering — /
+  midrank / random), changing the bootstrap rank convention from the
+  previous silent midrank to the paper's stable-sort ordinal default;
+  retrospective design-resolvability and conditional-pricing wording
+  throughout. Core statistical definitions unchanged (contract v1.0).
+- CITATION.cff added; version 0.1.0.
+
 ## [Unreleased]
 
 - Self-contained HTML report (`threegates[report]`,

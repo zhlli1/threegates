@@ -1,10 +1,10 @@
 {
   "tool": "threegates",
-  "tool_version": "0.1.0.dev0",
+  "tool_version": "0.1.0",
   "contract_version": "1.0",
-  "created_at": "2026-10-23T04:13:01.977167+00:00",
+  "created_at": "2026-12-29T04:42:28.808237+00:00",
   "input_sha256": "91568afae92a7903387a353a247608fff868f3bf764553c1e39bdad69c6001c9",
-  "input_source": "examples/corebench_hard_results.csv",
+  "input_source": "threegates/examples/corebench_hard_results.csv",
   "python_version": "3.12.3",
   "platform": "linux",
   "dependencies": {
@@ -18,7 +18,12 @@
     "strata": [
       "answer_type"
     ],
-    "cost_semantics": "per task-run"
+    "cost_semantics": null,
+    "tie_handling": "stable",
+    "sensitivity_robust": null,
+    "target_estimand": null,
+    "external_validation": null,
+    "failure_costs": null
   },
   "data_summary": {
     "rows": 2970,

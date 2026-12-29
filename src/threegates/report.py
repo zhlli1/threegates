@@ -133,7 +133,9 @@ class AuditReport:
         g2 = self.gate2
         return (
             f"{g2.n_adjacent_resolvable} of {g2.n_adjacent} adjacent-rank "
-            f"pairs are design-resolvable at delta = {g2.delta}"
+            f"pairs are design-resolvable at delta = {g2.delta} "
+            f"(retrospective diagnostic; MDE <= delta is a design "
+            f"condition, not superiority evidence)"
         )
 
     def manifest(self) -> dict:
@@ -241,8 +243,8 @@ class AuditReport:
             f"{g2.median_reversal_probability:.2f}. Gate status: **{g2.status}**."
         )
         lines.append("")
-        lines.append("| Adjacent pair | Diff | 95% interval | P(A>B) tasks | σ_d | MDE | Resolvable | Reversal p | Status |")
-        lines.append("|---|---|---|---|---|---|---|---|---|")
+        lines.append("| Adjacent pair | Diff | 95% interval | Statistical | Practical | Licensed level | σ_d | Retrospective MDE | Resolvable | Reversal p |")
+        lines.append("|---|---|---|---|---|---|---|---|---|---|")
         for p in g2.adjacent_pairs():
             pair_name = f"{_md_cell(p.a)} vs {_md_cell(p.b)}"
             if p.mean_diff is None:
@@ -250,18 +252,39 @@ class AuditReport:
             else:
                 lines.append(
                     f"| {pair_name} | {p.mean_diff:+.3f} | "
-                    f"[{p.ci_lo:+.3f}, {p.ci_hi:+.3f}] | {p.win_share:.2f} | "
+                    f"[{p.ci_lo:+.3f}, {p.ci_hi:+.3f}] | "
+                    f"{'yes' if p.statistical_evidence else 'no'} | "
+                    f"{'yes' if p.practical_superiority else 'no'} | "
+                    f"{p.licensed_level} | "
                     f"{p.sigma_d:.3f} | {p.mde:.3f} | "
                     f"{'yes' if p.resolvable else 'no'} | "
-                    f"{p.reversal_probability:.2f} | {p.status} |"
+                    f"{p.reversal_probability:.2f} |"
                 )
         lines.append("")
-        lines.append("Win shares are shares of shared tasks; the bootstrap "
+        if g2.groups:
+            lines.append("Descriptive anchor groups (paper §7; not equivalence "
+                         "classes, not simultaneous confidence sets; a boundary "
+                         "does not establish that every cross-group pair differs): "
+                         + "; ".join(f"group {i}: {', '.join(g)}"
+                                     for i, g in enumerate(g2.groups, 1)) + ".")
+            lines.append("")
+        adj_fb = [p for p in g2.adjacent_pairs() if p.fallback]
+        if adj_fb:
+            lines.append("Licensed fallback (first adjacent pair; all pairs in "
+                         "pairs.csv/audit.json): " + adj_fb[0].fallback)
+            lines.append("")
+        lines.append("Statistical evidence (interval excludes zero) and practical "
+                     "superiority (LCB95 > δ) are judged separately; an interval "
+                     "excluding zero with LCB95 ≤ δ — entirely below δ or crossing "
+                     "it — licenses only a design-conditional nonzero difference. "
+                     "Win shares are shares of shared tasks; the bootstrap "
                      "share (in audit.json) is the fraction of resamples in "
                      "which the first configuration's mean exceeds the "
                      "second's — a bootstrap share, not a posterior "
                      "probability. Design-resolvability is a property of "
-                     "the design at α = 0.05 and 80% power, not a guarantee "
+                     "the design at α = 0.05 and 80% power (retrospective "
+                     "design-resolvability diagnostic at realized variance, "
+                     "not prospective power analysis), not a guarantee "
                      "about the realized data.")
         lines.append("")
         lines.append("## Gate 3 — Validity for the decision")
@@ -285,7 +308,7 @@ class AuditReport:
             lines.append("")
         if self.planning is not None:
             pl = self.planning
-            lines.append("## Planning — the cost of resolution (scenario analysis)")
+            lines.append("## Planning — conditional pricing of resolution (scenario analysis)")
             lines.append("")
             if pl.tasks_required:
                 lines.append(
@@ -298,7 +321,10 @@ class AuditReport:
                 lines.append(
                     f"At the declared unit cost: ≈${pl.total_cost:,.0f} total "
                     f"(≈${pl.incremental_cost:,.0f} incremental beyond the "
-                    "current design), order-of-magnitude only."
+                    "current design). Conditional, retrospective estimate "
+                    "under the task-resampling estimand at realized variance "
+                    "and recorded costs — a representative design estimate, "
+                    "not a required budget or per-pair guarantee."
                 )
             else:
                 lines.append("Costs are **Not Assessable** from this input "

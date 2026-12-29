@@ -1,5 +1,5 @@
 {
-  "headline": "0 of 64 adjacent-rank pairs are design-resolvable at delta = 0.05",
+  "headline": "0 of 64 adjacent-rank pairs are design-resolvable at delta = 0.05 (retrospective diagnostic; MDE <= delta is a design condition, not superiority evidence)",
   "status": "Qualified",
   "coverage": [
     {
@@ -763,463 +763,609 @@
     "n_pairs": 2080,
     "n_pairs_resolvable": 0,
     "median_mde": 0.19909997631037762,
-    "median_rank_width": 24.5,
+    "median_rank_width": 22.0,
     "median_reversal_probability": 0.41685000000000005,
+    "tie_handling": "stable",
+    "groups": [
+      [
+        "Claude Code (claude-opus-4-5) | claude-opus-4-5 | ",
+        "Coreagent(claude-opus-4-5) | anthropic/claude-opus-4-5-20251101 | max_steps=200"
+      ],
+      [
+        "Claude Code (claude-sonnet-4-5-20250929) | claude-sonnet-4-5-20250929 | ",
+        "CORE-Agent | openrouter/anthropic/claude-opus-4.1 | "
+      ],
+      [
+        "Claude Code (claude-sonnet-4-20250514) | claude-sonnet-4-20250514 | ",
+        "CORE-Agent(Claude-Sonnet-4-5-high) | anthropic/claude-sonnet-4-5 | max_steps=40,reasoning_effort=high",
+        "Claude Code (claude-opus-4-1) | claude-opus-4-1 | ",
+        "Core Agent Opus 4.5 | claude-opus-4-5-20251101 | max_steps=40",
+        "Core Agent Opus 4.5 high | claude-opus-4-5-20251101 | max_steps=40,reasoning_effort=high",
+        "CORE-Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high",
+        "Core Agent | google/gemini-3-pro-preview | max_steps=40",
+        "CORE-Agent(Claude-\nSonnet-4-5) | claude-sonnet-4-5 | max_steps=40",
+        "HAL Generalist Agent(sonnet 3.7 high) | openrouter/anthropic/claude-3.7-sonnet:thinking | max_steps=40,reasoning_effort=high",
+        "CORE-Agent | claude-3-7-sonnet-20250219 | ",
+        "HAL Generalist Agent | openrouter/anthropic/claude-opus-4.1 | ",
+        "HAL Generalist Agent | google/gemini-3-pro-preview | max_steps=40",
+        "HAL Generalist Agent(o4-mini-high) | openai/o4-mini-2025-04-16 | max_steps=40,reasoning_effort=high",
+        "CORE-Agent | gpt-4.1-2025-04-14 | ",
+        "CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=low",
+        "CORE-Agent(Claude-Sonnet-4-high) | claude-sonnet-4-20250514 | max_steps=40,reasoning_effort=high",
+        "HAL Generalist Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high",
+        "Hal Generalist Agent Opus 4.5 | claude-opus-4-5-20251101 | max_steps=40",
+        "HAL-Generalist-Agent(Claude-Sonnet-4-5) | anthropic/claude-sonnet-4-5 | max_steps=40",
+        "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10,reasoning_effort=high",
+        "Hal Generalist Agent Opus 4.5 high | claude-opus-4-5-20251101 | max_steps=40,reasoning_effort=high",
+        "HAL Generalist Agent(sonnet 3.7) | openrouter/anthropic/claude-3.7-sonnet | max_steps=40"
+      ],
+      [
+        "CORE-Agent(Claude-Sonnet-4) | claude-sonnet-4-20250514 | max_steps=40",
+        "HAL-Generalist-Agent(Claude-Sonnet-4-5-high) | anthropic/claude-sonnet-4-5 | max_steps=40,reasoning_effort=high",
+        "CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=high",
+        "CORE-Agent | openai/gpt-5-2025-08-07 | ",
+        "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10,reasoning_effort=low",
+        "CORE-Agent | o3-2025-04-16 | ",
+        "CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=high",
+        "HAL Generalist Agent | o4-mini-2025-04-16 | budget=4,reasoning_effort=high",
+        "CORE-Agent | gemini/gemini-2.5-pro-preview-03-25 | ",
+        "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10",
+        "HAL Generalist Agent(gpt4.1) | openai/gpt-4.1-2025-04-14 | max_steps=40",
+        "HAL Generalist Agent(o3-medium) | o3-2025-04-16 | max_steps=40,reasoning_effort=medium",
+        "coreagent | openai/o3-mini-2025-01-31 | reasoning_effort=low",
+        "CORE-Agent(Deepseek-V3.1) | openrouter/deepseek/deepseek-chat-v3.1 | max_steps=40",
+        "CORE-Agent | together_ai/deepseek-ai/DeepSeek-V3 | ",
+        "CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=low",
+        "CORE-Agent | o3-mini-2025-01-31 | reasoning_effort=medium",
+        "HAL Generalist Agent | o4-mini-2025-04-16 | budget=4,reasoning_effort=low",
+        "HAL Generalist Agent | o3-2025-04-16 | budget=4",
+        "HAL Generalist Agent(o4-mini-low) | openai/o4-mini-2025-04-16 | max_steps=40,reasoning_effort=low"
+      ],
+      [
+        "HAL Generalist Agent | gpt-4.1-2025-04-14 | budget=4",
+        "CORE-Agent | gemini/gemini-2.0-flash | ",
+        "CORE-Agent | openrouter/openai/gpt-oss-120b | ",
+        "CORE-Agent | openrouter/openai/gpt-oss-120b | reasoning_effort=high",
+        "CORE-Agent(Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40",
+        "HAL Generalist Agent(gpt-5-medium) | gpt-5 | max_steps=40,provider=openai,reasoning_effort=medium",
+        "CORE-Agent | together_ai/deepseek-ai/DeepSeek-R1 | ",
+        "HAL Generalist Agent | together_ai/deepseek-ai/DeepSeek-V3 | budget=4",
+        "HAL Generalist Agent | openrouter/openai/gpt-oss-120b | ",
+        "HAL Generalist Agent | openrouter/openai/gpt-oss-120b | reasoning_effort=high",
+        "HAL Generalist Agent(Deepseek-R1-0528) | openrouter/deepseek/deepseek-r1-0528 | max_steps=40",
+        "HAL Generalist Agent(Deepseek-V3-0324) | openrouter/deepseek/deepseek-chat-v3-0324 | max_steps=40",
+        "HAL Generalist Agent | gemini/gemini-2.0-flash | budget=4",
+        "HAL Generalist Agent | together_ai/deepseek-ai/DeepSeek-R1 | budget=4",
+        "Core-Agent(Deepseek-R1) | openrouter/deepseek/deepseek-r1 | max_steps=40,openrouter_provider_only=fireworks/fp8",
+        "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=4",
+        "HAL Generalist Agent | gemini/gemini-2.5-pro-preview-03-25 | budget=4"
+      ],
+      [
+        "Hal Generalist Agent(Gemini-2.0-flash) | gemini/gemini-2.0-flash | max_steps=40",
+        "Hal Generalist Agent(Deepseek-R1) | openrouter/deepseek/deepseek-r1 | max_steps=40,openrouter_provider_only=fireworks/fp8"
+      ]
+    ],
+    "group_status": "descriptive summaries of observed uncertainty; not equivalence classes, not simultaneous confidence sets; a boundary does not establish that every cross-group pair differs",
     "ranks": [
       {
         "config": "Claude Code (claude-opus-4-5) | claude-opus-4-5 | ",
         "point_rank": 1,
         "rank_lo": 1.0,
         "rank_hi": 2.0,
-        "rank_width": 1.0
+        "rank_width": 1.0,
+        "group": 1
       },
       {
         "config": "Coreagent(claude-opus-4-5) | anthropic/claude-opus-4-5-20251101 | max_steps=200",
         "point_rank": 2,
         "rank_lo": 1.0,
         "rank_hi": 3.0,
-        "rank_width": 2.0
+        "rank_width": 2.0,
+        "group": 1
       },
       {
         "config": "Claude Code (claude-sonnet-4-5-20250929) | claude-sonnet-4-5-20250929 | ",
         "point_rank": 3,
         "rank_lo": 2.0,
         "rank_hi": 4.0,
-        "rank_width": 2.0
+        "rank_width": 2.0,
+        "group": 2
       },
       {
         "config": "CORE-Agent | openrouter/anthropic/claude-opus-4.1 | ",
         "point_rank": 4,
         "rank_lo": 4.0,
-        "rank_hi": 10.5,
-        "rank_width": 6.5
+        "rank_hi": 9.0,
+        "rank_width": 5.0,
+        "group": 2
       },
       {
         "config": "Claude Code (claude-sonnet-4-20250514) | claude-sonnet-4-20250514 | ",
         "point_rank": 5,
         "rank_lo": 4.0,
-        "rank_hi": 17.5,
-        "rank_width": 13.5
+        "rank_hi": 16.0,
+        "rank_width": 12.0,
+        "group": 3
       },
       {
         "config": "CORE-Agent(Claude-Sonnet-4-5-high) | anthropic/claude-sonnet-4-5 | max_steps=40,reasoning_effort=high",
         "point_rank": 6,
         "rank_lo": 4.0,
-        "rank_hi": 20.5,
-        "rank_width": 16.5
+        "rank_hi": 19.0,
+        "rank_width": 15.0,
+        "group": 3
       },
       {
         "config": "Claude Code (claude-opus-4-1) | claude-opus-4-1 | ",
         "point_rank": 7,
-        "rank_lo": 4.5,
-        "rank_hi": 20.0,
-        "rank_width": 15.5
+        "rank_lo": 5.0,
+        "rank_hi": 19.0,
+        "rank_width": 14.0,
+        "group": 3
       },
       {
         "config": "Core Agent Opus 4.5 | claude-opus-4-5-20251101 | max_steps=40",
         "point_rank": 8,
-        "rank_lo": 4.5,
-        "rank_hi": 23.5,
-        "rank_width": 19.0
+        "rank_lo": 5.0,
+        "rank_hi": 22.0,
+        "rank_width": 17.0,
+        "group": 3
       },
       {
         "config": "Core Agent Opus 4.5 high | claude-opus-4-5-20251101 | max_steps=40,reasoning_effort=high",
         "point_rank": 9,
         "rank_lo": 4.0,
-        "rank_hi": 25.0,
-        "rank_width": 21.0
+        "rank_hi": 23.0,
+        "rank_width": 19.0,
+        "group": 3
       },
       {
         "config": "CORE-Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high",
         "point_rank": 10,
         "rank_lo": 5.0,
-        "rank_hi": 22.5,
-        "rank_width": 17.5
+        "rank_hi": 21.0,
+        "rank_width": 16.0,
+        "group": 3
       },
       {
         "config": "Core Agent | google/gemini-3-pro-preview | max_steps=40",
         "point_rank": 11,
         "rank_lo": 4.0,
-        "rank_hi": 30.5,
-        "rank_width": 26.5
+        "rank_hi": 29.0,
+        "rank_width": 25.0,
+        "group": 3
       },
       {
         "config": "CORE-Agent(Claude-\nSonnet-4-5) | claude-sonnet-4-5 | max_steps=40",
         "point_rank": 12,
-        "rank_lo": 4.5,
-        "rank_hi": 32.5,
-        "rank_width": 28.0
+        "rank_lo": 5.0,
+        "rank_hi": 31.0,
+        "rank_width": 26.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent(sonnet 3.7 high) | openrouter/anthropic/claude-3.7-sonnet:thinking | max_steps=40,reasoning_effort=high",
         "point_rank": 13,
         "rank_lo": 5.0,
-        "rank_hi": 28.5,
-        "rank_width": 23.5
+        "rank_hi": 27.0,
+        "rank_width": 22.0,
+        "group": 3
       },
       {
         "config": "CORE-Agent | claude-3-7-sonnet-20250219 | ",
         "point_rank": 14,
-        "rank_lo": 6.5,
-        "rank_hi": 31.5,
-        "rank_width": 25.0
+        "rank_lo": 7.0,
+        "rank_hi": 30.0,
+        "rank_width": 23.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent | openrouter/anthropic/claude-opus-4.1 | ",
         "point_rank": 15,
-        "rank_lo": 6.5,
-        "rank_hi": 32.0,
-        "rank_width": 25.5
+        "rank_lo": 7.0,
+        "rank_hi": 31.0,
+        "rank_width": 24.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent | google/gemini-3-pro-preview | max_steps=40",
         "point_rank": 16,
         "rank_lo": 7.0,
-        "rank_hi": 35.5,
-        "rank_width": 28.5
+        "rank_hi": 34.0,
+        "rank_width": 27.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent(o4-mini-high) | openai/o4-mini-2025-04-16 | max_steps=40,reasoning_effort=high",
         "point_rank": 17,
-        "rank_lo": 6.5,
-        "rank_hi": 31.5,
-        "rank_width": 25.0
+        "rank_lo": 7.0,
+        "rank_hi": 30.0,
+        "rank_width": 23.0,
+        "group": 3
       },
       {
         "config": "CORE-Agent | gpt-4.1-2025-04-14 | ",
         "point_rank": 18,
-        "rank_lo": 9.0,
-        "rank_hi": 33.5,
-        "rank_width": 24.5
+        "rank_lo": 10.0,
+        "rank_hi": 32.0,
+        "rank_width": 22.0,
+        "group": 3
       },
       {
         "config": "CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=low",
         "point_rank": 19,
-        "rank_lo": 7.5,
-        "rank_hi": 34.0,
-        "rank_width": 26.5
+        "rank_lo": 8.0,
+        "rank_hi": 33.0,
+        "rank_width": 25.0,
+        "group": 3
       },
       {
         "config": "CORE-Agent(Claude-Sonnet-4-high) | claude-sonnet-4-20250514 | max_steps=40,reasoning_effort=high",
         "point_rank": 20,
-        "rank_lo": 10.5,
-        "rank_hi": 31.5,
-        "rank_width": 21.0
+        "rank_lo": 11.0,
+        "rank_hi": 30.0,
+        "rank_width": 19.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high",
         "point_rank": 21,
         "rank_lo": 8.0,
-        "rank_hi": 36.5,
-        "rank_width": 28.5
+        "rank_hi": 35.0,
+        "rank_width": 27.0,
+        "group": 3
       },
       {
         "config": "Hal Generalist Agent Opus 4.5 | claude-opus-4-5-20251101 | max_steps=40",
         "point_rank": 22,
-        "rank_lo": 7.0,
-        "rank_hi": 38.0,
-        "rank_width": 31.0
+        "rank_lo": 8.0,
+        "rank_hi": 37.0,
+        "rank_width": 29.0,
+        "group": 3
       },
       {
         "config": "HAL-Generalist-Agent(Claude-Sonnet-4-5) | anthropic/claude-sonnet-4-5 | max_steps=40",
         "point_rank": 23,
-        "rank_lo": 8.5,
-        "rank_hi": 36.01249999999982,
-        "rank_width": 27.512499999999818
+        "rank_lo": 9.0,
+        "rank_hi": 35.0,
+        "rank_width": 26.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10,reasoning_effort=high",
         "point_rank": 24,
-        "rank_lo": 11.0,
-        "rank_hi": 37.0,
-        "rank_width": 26.0
+        "rank_lo": 12.0,
+        "rank_hi": 36.0,
+        "rank_width": 24.0,
+        "group": 3
       },
       {
         "config": "Hal Generalist Agent Opus 4.5 high | claude-opus-4-5-20251101 | max_steps=40,reasoning_effort=high",
         "point_rank": 25,
-        "rank_lo": 7.5,
-        "rank_hi": 43.0,
-        "rank_width": 35.5
+        "rank_lo": 8.0,
+        "rank_hi": 42.0,
+        "rank_width": 34.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent(sonnet 3.7) | openrouter/anthropic/claude-3.7-sonnet | max_steps=40",
         "point_rank": 26,
-        "rank_lo": 10.5,
-        "rank_hi": 38.0,
-        "rank_width": 27.5
+        "rank_lo": 12.0,
+        "rank_hi": 37.0,
+        "rank_width": 25.0,
+        "group": 3
       },
       {
         "config": "CORE-Agent(Claude-Sonnet-4) | claude-sonnet-4-20250514 | max_steps=40",
         "point_rank": 27,
-        "rank_lo": 12.0,
-        "rank_hi": 40.5,
-        "rank_width": 28.5
+        "rank_lo": 13.0,
+        "rank_hi": 39.0,
+        "rank_width": 26.0,
+        "group": 4
       },
       {
         "config": "HAL-Generalist-Agent(Claude-Sonnet-4-5-high) | anthropic/claude-sonnet-4-5 | max_steps=40,reasoning_effort=high",
         "point_rank": 28,
-        "rank_lo": 12.0,
-        "rank_hi": 42.0,
-        "rank_width": 30.0
+        "rank_lo": 13.0,
+        "rank_hi": 41.0,
+        "rank_width": 28.0,
+        "group": 4
       },
       {
         "config": "CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=high",
         "point_rank": 29,
-        "rank_lo": 16.5,
-        "rank_hi": 41.0,
-        "rank_width": 24.5
+        "rank_lo": 18.0,
+        "rank_hi": 40.0,
+        "rank_width": 22.0,
+        "group": 4
       },
       {
         "config": "CORE-Agent | openai/gpt-5-2025-08-07 | ",
         "point_rank": 30,
-        "rank_lo": 14.0,
-        "rank_hi": 43.5,
-        "rank_width": 29.5
+        "rank_lo": 15.0,
+        "rank_hi": 42.0,
+        "rank_width": 27.0,
+        "group": 4
       },
       {
         "config": "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10,reasoning_effort=low",
         "point_rank": 31,
-        "rank_lo": 15.48750000000011,
-        "rank_hi": 41.5,
-        "rank_width": 26.01249999999989
+        "rank_lo": 17.0,
+        "rank_hi": 40.0,
+        "rank_width": 23.0,
+        "group": 4
       },
       {
         "config": "CORE-Agent | o3-2025-04-16 | ",
         "point_rank": 32,
-        "rank_lo": 15.5,
-        "rank_hi": 46.5,
-        "rank_width": 31.0
+        "rank_lo": 17.0,
+        "rank_hi": 45.0,
+        "rank_width": 28.0,
+        "group": 4
       },
       {
         "config": "CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=high",
         "point_rank": 33,
-        "rank_lo": 19.0,
-        "rank_hi": 45.5,
-        "rank_width": 26.5
+        "rank_lo": 20.0,
+        "rank_hi": 44.0,
+        "rank_width": 24.0,
+        "group": 4
       },
       {
         "config": "HAL Generalist Agent | o4-mini-2025-04-16 | budget=4,reasoning_effort=high",
         "point_rank": 34,
-        "rank_lo": 18.5,
-        "rank_hi": 44.0,
-        "rank_width": 25.5
+        "rank_lo": 20.0,
+        "rank_hi": 43.0,
+        "rank_width": 23.0,
+        "group": 4
       },
       {
         "config": "CORE-Agent | gemini/gemini-2.5-pro-preview-03-25 | ",
         "point_rank": 35,
-        "rank_lo": 21.5,
-        "rank_hi": 48.5,
-        "rank_width": 27.0
+        "rank_lo": 23.0,
+        "rank_hi": 47.0,
+        "rank_width": 24.0,
+        "group": 4
       },
       {
         "config": "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10",
         "point_rank": 36,
-        "rank_lo": 22.0,
-        "rank_hi": 48.01249999999982,
-        "rank_width": 26.012499999999818
+        "rank_lo": 24.0,
+        "rank_hi": 47.0,
+        "rank_width": 23.0,
+        "group": 4
       },
       {
         "config": "HAL Generalist Agent(gpt4.1) | openai/gpt-4.1-2025-04-14 | max_steps=40",
         "point_rank": 37,
-        "rank_lo": 21.5,
-        "rank_hi": 48.5,
-        "rank_width": 27.0
+        "rank_lo": 23.0,
+        "rank_hi": 47.0,
+        "rank_width": 24.0,
+        "group": 4
       },
       {
         "config": "HAL Generalist Agent(o3-medium) | o3-2025-04-16 | max_steps=40,reasoning_effort=medium",
         "point_rank": 38,
-        "rank_lo": 19.5,
-        "rank_hi": 48.5,
-        "rank_width": 29.0
+        "rank_lo": 21.0,
+        "rank_hi": 47.0,
+        "rank_width": 26.0,
+        "group": 4
       },
       {
         "config": "coreagent | openai/o3-mini-2025-01-31 | reasoning_effort=low",
         "point_rank": 39,
-        "rank_lo": 27.5,
-        "rank_hi": 49.5,
-        "rank_width": 22.0
+        "rank_lo": 29.0,
+        "rank_hi": 48.0,
+        "rank_width": 19.0,
+        "group": 4
       },
       {
         "config": "CORE-Agent(Deepseek-V3.1) | openrouter/deepseek/deepseek-chat-v3.1 | max_steps=40",
         "point_rank": 40,
-        "rank_lo": 25.0,
-        "rank_hi": 53.0,
-        "rank_width": 28.0
+        "rank_lo": 26.0,
+        "rank_hi": 51.0,
+        "rank_width": 25.0,
+        "group": 4
       },
       {
         "config": "CORE-Agent | together_ai/deepseek-ai/DeepSeek-V3 | ",
         "point_rank": 41,
-        "rank_lo": 30.0,
-        "rank_hi": 55.0,
-        "rank_width": 25.0
+        "rank_lo": 31.0,
+        "rank_hi": 53.0,
+        "rank_width": 22.0,
+        "group": 4
       },
       {
         "config": "CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=low",
         "point_rank": 42,
-        "rank_lo": 30.0,
-        "rank_hi": 54.5,
-        "rank_width": 24.5
+        "rank_lo": 31.0,
+        "rank_hi": 53.0,
+        "rank_width": 22.0,
+        "group": 4
       },
       {
         "config": "CORE-Agent | o3-mini-2025-01-31 | reasoning_effort=medium",
         "point_rank": 43,
-        "rank_lo": 32.5,
-        "rank_hi": 57.5,
-        "rank_width": 25.0
+        "rank_lo": 34.0,
+        "rank_hi": 56.0,
+        "rank_width": 22.0,
+        "group": 4
       },
       {
         "config": "HAL Generalist Agent | o4-mini-2025-04-16 | budget=4,reasoning_effort=low",
         "point_rank": 44,
-        "rank_lo": 32.0,
-        "rank_hi": 56.5,
-        "rank_width": 24.5
+        "rank_lo": 33.0,
+        "rank_hi": 55.0,
+        "rank_width": 22.0,
+        "group": 4
       },
       {
         "config": "HAL Generalist Agent | o3-2025-04-16 | budget=4",
         "point_rank": 45,
-        "rank_lo": 31.5,
-        "rank_hi": 56.0,
-        "rank_width": 24.5
+        "rank_lo": 33.0,
+        "rank_hi": 54.0,
+        "rank_width": 21.0,
+        "group": 4
       },
       {
         "config": "HAL Generalist Agent(o4-mini-low) | openai/o4-mini-2025-04-16 | max_steps=40,reasoning_effort=low",
         "point_rank": 46,
-        "rank_lo": 31.5,
-        "rank_hi": 56.0,
-        "rank_width": 24.5
+        "rank_lo": 33.0,
+        "rank_hi": 55.0,
+        "rank_width": 22.0,
+        "group": 4
       },
       {
         "config": "HAL Generalist Agent | gpt-4.1-2025-04-14 | budget=4",
         "point_rank": 47,
-        "rank_lo": 37.0,
-        "rank_hi": 59.5,
-        "rank_width": 22.5
+        "rank_lo": 38.0,
+        "rank_hi": 58.0,
+        "rank_width": 20.0,
+        "group": 5
       },
       {
         "config": "CORE-Agent | gemini/gemini-2.0-flash | ",
         "point_rank": 48,
-        "rank_lo": 39.0,
-        "rank_hi": 61.5,
-        "rank_width": 22.5
+        "rank_lo": 40.0,
+        "rank_hi": 60.0,
+        "rank_width": 20.0,
+        "group": 5
       },
       {
         "config": "CORE-Agent | openrouter/openai/gpt-oss-120b | ",
         "point_rank": 49,
-        "rank_lo": 37.0,
-        "rank_hi": 62.5,
-        "rank_width": 25.5
+        "rank_lo": 38.0,
+        "rank_hi": 62.0,
+        "rank_width": 24.0,
+        "group": 5
       },
       {
         "config": "CORE-Agent | openrouter/openai/gpt-oss-120b | reasoning_effort=high",
         "point_rank": 50,
-        "rank_lo": 40.0,
-        "rank_hi": 62.0,
-        "rank_width": 22.0
+        "rank_lo": 41.0,
+        "rank_hi": 61.0,
+        "rank_width": 20.0,
+        "group": 5
       },
       {
         "config": "CORE-Agent(Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40",
         "point_rank": 51,
-        "rank_lo": 35.0,
-        "rank_hi": 62.5,
-        "rank_width": 27.5
+        "rank_lo": 36.0,
+        "rank_hi": 62.0,
+        "rank_width": 26.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent(gpt-5-medium) | gpt-5 | max_steps=40,provider=openai,reasoning_effort=medium",
         "point_rank": 52,
-        "rank_lo": 37.5,
-        "rank_hi": 63.0,
-        "rank_width": 25.5
+        "rank_lo": 39.0,
+        "rank_hi": 62.0,
+        "rank_width": 23.0,
+        "group": 5
       },
       {
         "config": "CORE-Agent | together_ai/deepseek-ai/DeepSeek-R1 | ",
         "point_rank": 53,
-        "rank_lo": 43.0,
-        "rank_hi": 63.5,
-        "rank_width": 20.5
+        "rank_lo": 44.0,
+        "rank_hi": 62.0,
+        "rank_width": 18.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent | together_ai/deepseek-ai/DeepSeek-V3 | budget=4",
         "point_rank": 54,
-        "rank_lo": 43.5,
-        "rank_hi": 63.0,
-        "rank_width": 19.5
+        "rank_lo": 44.0,
+        "rank_hi": 62.0,
+        "rank_width": 18.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent | openrouter/openai/gpt-oss-120b | ",
         "point_rank": 55,
-        "rank_lo": 43.98750000000011,
-        "rank_hi": 63.5,
-        "rank_width": 19.51249999999989
+        "rank_lo": 45.0,
+        "rank_hi": 63.0,
+        "rank_width": 18.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent | openrouter/openai/gpt-oss-120b | reasoning_effort=high",
         "point_rank": 56,
-        "rank_lo": 40.5,
-        "rank_hi": 63.5,
-        "rank_width": 23.0
+        "rank_lo": 42.0,
+        "rank_hi": 63.0,
+        "rank_width": 21.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent(Deepseek-R1-0528) | openrouter/deepseek/deepseek-r1-0528 | max_steps=40",
         "point_rank": 57,
-        "rank_lo": 43.0,
-        "rank_hi": 63.5,
-        "rank_width": 20.5
+        "rank_lo": 44.0,
+        "rank_hi": 63.0,
+        "rank_width": 19.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent(Deepseek-V3-0324) | openrouter/deepseek/deepseek-chat-v3-0324 | max_steps=40",
         "point_rank": 58,
-        "rank_lo": 42.0,
-        "rank_hi": 63.0,
-        "rank_width": 21.0
+        "rank_lo": 44.0,
+        "rank_hi": 62.0,
+        "rank_width": 18.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent | gemini/gemini-2.0-flash | budget=4",
         "point_rank": 59,
-        "rank_lo": 48.0,
+        "rank_lo": 49.0,
         "rank_hi": 64.0,
-        "rank_width": 16.0
+        "rank_width": 15.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent | together_ai/deepseek-ai/DeepSeek-R1 | budget=4",
         "point_rank": 60,
-        "rank_lo": 48.0,
-        "rank_hi": 64.5,
-        "rank_width": 16.5
+        "rank_lo": 49.0,
+        "rank_hi": 64.0,
+        "rank_width": 15.0,
+        "group": 5
       },
       {
         "config": "Core-Agent(Deepseek-R1) | openrouter/deepseek/deepseek-r1 | max_steps=40,openrouter_provider_only=fireworks/fp8",
         "point_rank": 61,
-        "rank_lo": 51.0,
+        "rank_lo": 53.0,
         "rank_hi": 65.0,
-        "rank_width": 14.0
+        "rank_width": 12.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=4",
         "point_rank": 62,
-        "rank_lo": 52.0,
+        "rank_lo": 53.0,
         "rank_hi": 65.0,
-        "rank_width": 13.0
+        "rank_width": 12.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent | gemini/gemini-2.5-pro-preview-03-25 | budget=4",
         "point_rank": 63,
-        "rank_lo": 53.0,
+        "rank_lo": 54.0,
         "rank_hi": 65.0,
-        "rank_width": 12.0
+        "rank_width": 11.0,
+        "group": 5
       },
       {
         "config": "Hal Generalist Agent(Gemini-2.0-flash) | gemini/gemini-2.0-flash | max_steps=40",
         "point_rank": 64,
-        "rank_lo": 51.0,
+        "rank_lo": 52.0,
         "rank_hi": 65.0,
-        "rank_width": 14.0
+        "rank_width": 13.0,
+        "group": 6
       },
       {
         "config": "Hal Generalist Agent(Deepseek-R1) | openrouter/deepseek/deepseek-r1 | max_steps=40,openrouter_provider_only=fireworks/fp8",
         "point_rank": 65,
-        "rank_lo": 54.5,
+        "rank_lo": 57.0,
         "rank_hi": 65.0,
-        "rank_width": 10.5
+        "rank_width": 8.0,
+        "group": 6
       }
     ],
     "adjacent_pairs": [
@@ -1240,6 +1386,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4371,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | claude-3-7-sonnet-20250219 | ",
+        "fallback": "Inconclusive: CORE-Agent | claude-3-7-sonnet-20250219 |  scored above HAL Generalist Agent | openrouter/anthropic/claude-opus-4.1 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1259,6 +1411,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3138,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent(sonnet 3.7 high) | openrouter/anthropic/claude-3.7-sonnet:thinking | max_steps=40,reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent(sonnet 3.7 high) | openrouter/anthropic/claude-3.7-sonnet:thinking | max_steps=40,reasoning_effort=high scored above CORE-Agent | claude-3-7-sonnet-20250219 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1278,6 +1436,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4422,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=high",
+        "fallback": "Inconclusive: CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=high scored above CORE-Agent | o3-2025-04-16 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1297,6 +1461,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4463,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=high",
+        "fallback": "Inconclusive: CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=high scored above HAL Generalist Agent | o4-mini-2025-04-16 | budget=4,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1316,6 +1486,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4433,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=low",
+        "fallback": "Inconclusive: CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=low scored above CORE-Agent | gpt-4.1-2025-04-14 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1335,6 +1511,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4257,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=low",
+        "fallback": "Inconclusive: CORE-Agent | claude-3-7-sonnet-20250219 | reasoning_effort=low scored above CORE-Agent(Claude-Sonnet-4-high) | claude-sonnet-4-20250514 | max_steps=40,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1354,6 +1536,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.439,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | gemini/gemini-2.0-flash | ",
+        "fallback": "Inconclusive: CORE-Agent | gemini/gemini-2.0-flash |  scored above CORE-Agent | openrouter/openai/gpt-oss-120b |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1373,6 +1561,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.281,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | gpt-4.1-2025-04-14 | budget=4",
+        "fallback": "Inconclusive: HAL Generalist Agent | gpt-4.1-2025-04-14 | budget=4 scored above CORE-Agent | gemini/gemini-2.0-flash |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1392,6 +1586,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4394,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | gemini/gemini-2.5-pro-preview-03-25 | ",
+        "fallback": "Inconclusive: CORE-Agent | gemini/gemini-2.5-pro-preview-03-25 |  scored above HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1411,6 +1611,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3177,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | o4-mini-2025-04-16 | budget=4,reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent | o4-mini-2025-04-16 | budget=4,reasoning_effort=high scored above CORE-Agent | gemini/gemini-2.5-pro-preview-03-25 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1430,6 +1636,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3055,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent(o4-mini-high) | openai/o4-mini-2025-04-16 | max_steps=40,reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent(o4-mini-high) | openai/o4-mini-2025-04-16 | max_steps=40,reasoning_effort=high scored above CORE-Agent | gpt-4.1-2025-04-14 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1449,6 +1661,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3469,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10,reasoning_effort=low",
+        "fallback": "Inconclusive: HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10,reasoning_effort=low scored above CORE-Agent | o3-2025-04-16 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1468,6 +1686,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3197,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=low",
+        "fallback": "Inconclusive: CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=low scored above CORE-Agent | o3-mini-2025-01-31 | reasoning_effort=medium in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1487,6 +1711,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4424,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | o3-mini-2025-01-31 | reasoning_effort=medium",
+        "fallback": "Inconclusive: CORE-Agent | o3-mini-2025-01-31 | reasoning_effort=medium scored above HAL Generalist Agent | o4-mini-2025-04-16 | budget=4,reasoning_effort=low in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1506,6 +1736,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4443,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=high",
+        "fallback": "Inconclusive: CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=high scored above CORE-Agent | openai/gpt-5-2025-08-07 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1525,6 +1761,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3314,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL-Generalist-Agent(Claude-Sonnet-4-5-high) | anthropic/claude-sonnet-4-5 | max_steps=40,reasoning_effort=high",
+        "fallback": "Inconclusive: HAL-Generalist-Agent(Claude-Sonnet-4-5-high) | anthropic/claude-sonnet-4-5 | max_steps=40,reasoning_effort=high scored above CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1544,6 +1786,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.432,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=low",
+        "fallback": "Inconclusive: CORE-Agent | o4-mini-2025-04-16 | reasoning_effort=low scored above CORE-Agent | together_ai/deepseek-ai/DeepSeek-V3 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1563,6 +1811,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4362,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | openai/gpt-5-2025-08-07 | ",
+        "fallback": "Inconclusive: CORE-Agent | openai/gpt-5-2025-08-07 |  scored above HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10,reasoning_effort=low in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1582,6 +1836,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.2192,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | openrouter/anthropic/claude-opus-4.1 | ",
+        "fallback": "Inconclusive: CORE-Agent | openrouter/anthropic/claude-opus-4.1 |  scored above Claude Code (claude-sonnet-4-20250514) | claude-sonnet-4-20250514 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1601,6 +1861,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.0104,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "Claude Code (claude-sonnet-4-5-20250929) | claude-sonnet-4-5-20250929 | ",
+        "fallback": "Inconclusive: Claude Code (claude-sonnet-4-5-20250929) | claude-sonnet-4-5-20250929 |  scored above CORE-Agent | openrouter/anthropic/claude-opus-4.1 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1620,6 +1886,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4425,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high",
+        "fallback": "Inconclusive: CORE-Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high scored above Core Agent Opus 4.5 high | claude-opus-4-5-20251101 | max_steps=40,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1639,6 +1911,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3558,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high",
+        "fallback": "Inconclusive: CORE-Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high scored above Core Agent | google/gemini-3-pro-preview | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1658,6 +1936,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4166,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | openrouter/openai/gpt-oss-120b | ",
+        "fallback": "Inconclusive: CORE-Agent | openrouter/openai/gpt-oss-120b |  scored above CORE-Agent | openrouter/openai/gpt-oss-120b | reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1677,6 +1961,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4368,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | openrouter/openai/gpt-oss-120b | reasoning_effort=high",
+        "fallback": "Inconclusive: CORE-Agent | openrouter/openai/gpt-oss-120b | reasoning_effort=high scored above CORE-Agent(Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1696,6 +1986,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4162,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent | together_ai/deepseek-ai/DeepSeek-R1 | ",
+        "fallback": "Inconclusive: CORE-Agent | together_ai/deepseek-ai/DeepSeek-R1 |  scored above HAL Generalist Agent | together_ai/deepseek-ai/DeepSeek-V3 | budget=4 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1715,6 +2011,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.2846,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent(gpt-5-medium) | gpt-5 | max_steps=40,provider=openai,reasoning_effort=medium",
+        "fallback": "Inconclusive: HAL Generalist Agent(gpt-5-medium) | gpt-5 | max_steps=40,provider=openai,reasoning_effort=medium scored above CORE-Agent | together_ai/deepseek-ai/DeepSeek-R1 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1734,6 +2036,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3131,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent(Deepseek-V3.1) | openrouter/deepseek/deepseek-chat-v3.1 | max_steps=40",
+        "fallback": "Inconclusive: CORE-Agent(Deepseek-V3.1) | openrouter/deepseek/deepseek-chat-v3.1 | max_steps=40 scored above CORE-Agent | together_ai/deepseek-ai/DeepSeek-V3 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1753,6 +2061,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.371,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "Core Agent | google/gemini-3-pro-preview | max_steps=40",
+        "fallback": "Inconclusive: Core Agent | google/gemini-3-pro-preview | max_steps=40 scored above CORE-Agent(Claude-\nSonnet-4-5) | claude-sonnet-4-5 | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1772,6 +2086,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4609,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent(Claude-\nSonnet-4-5) | claude-sonnet-4-5 | max_steps=40",
+        "fallback": "Inconclusive: CORE-Agent(Claude-\nSonnet-4-5) | claude-sonnet-4-5 | max_steps=40 scored above HAL Generalist Agent(sonnet 3.7 high) | openrouter/anthropic/claude-3.7-sonnet:thinking | max_steps=40,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1791,6 +2111,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4413,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent(Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40",
+        "fallback": "Inconclusive: CORE-Agent(Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40 scored above HAL Generalist Agent(gpt-5-medium) | gpt-5 | max_steps=40,provider=openai,reasoning_effort=medium in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1810,6 +2136,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.343,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent(sonnet 3.7) | openrouter/anthropic/claude-3.7-sonnet | max_steps=40",
+        "fallback": "Inconclusive: HAL Generalist Agent(sonnet 3.7) | openrouter/anthropic/claude-3.7-sonnet | max_steps=40 scored above CORE-Agent(Claude-Sonnet-4) | claude-sonnet-4-20250514 | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1829,6 +2161,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4529,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent(Claude-Sonnet-4) | claude-sonnet-4-20250514 | max_steps=40",
+        "fallback": "Inconclusive: CORE-Agent(Claude-Sonnet-4) | claude-sonnet-4-20250514 | max_steps=40 scored above HAL-Generalist-Agent(Claude-Sonnet-4-5-high) | anthropic/claude-sonnet-4-5 | max_steps=40,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1848,6 +2186,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3307,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent(Claude-Sonnet-4-5-high) | anthropic/claude-sonnet-4-5 | max_steps=40,reasoning_effort=high",
+        "fallback": "Inconclusive: CORE-Agent(Claude-Sonnet-4-5-high) | anthropic/claude-sonnet-4-5 | max_steps=40,reasoning_effort=high scored above Claude Code (claude-opus-4-1) | claude-opus-4-1 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1867,6 +2211,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3296,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "Claude Code (claude-sonnet-4-20250514) | claude-sonnet-4-20250514 | ",
+        "fallback": "Inconclusive: Claude Code (claude-sonnet-4-20250514) | claude-sonnet-4-20250514 |  scored above CORE-Agent(Claude-Sonnet-4-5-high) | anthropic/claude-sonnet-4-5 | max_steps=40,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1886,6 +2236,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4287,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent(Claude-Sonnet-4-high) | claude-sonnet-4-20250514 | max_steps=40,reasoning_effort=high",
+        "fallback": "Inconclusive: CORE-Agent(Claude-Sonnet-4-high) | claude-sonnet-4-20250514 | max_steps=40,reasoning_effort=high scored above HAL Generalist Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1905,6 +2261,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4384,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "CORE-Agent(Deepseek-V3.1) | openrouter/deepseek/deepseek-chat-v3.1 | max_steps=40",
+        "fallback": "Inconclusive: CORE-Agent(Deepseek-V3.1) | openrouter/deepseek/deepseek-chat-v3.1 | max_steps=40 scored above coreagent | openai/o3-mini-2025-01-31 | reasoning_effort=low in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1924,6 +2286,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4387,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "Claude Code (claude-opus-4-1) | claude-opus-4-1 | ",
+        "fallback": "Inconclusive: Claude Code (claude-opus-4-1) | claude-opus-4-1 |  scored above Core Agent Opus 4.5 | claude-opus-4-5-20251101 | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1943,6 +2311,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3198,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "Claude Code (claude-opus-4-5) | claude-opus-4-5 | ",
+        "fallback": "Inconclusive: Claude Code (claude-opus-4-5) | claude-opus-4-5 |  scored above Coreagent(claude-opus-4-5) | anthropic/claude-opus-4-5-20251101 | max_steps=200 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1962,6 +2336,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.0391,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "Coreagent(claude-opus-4-5) | anthropic/claude-opus-4-5-20251101 | max_steps=200",
+        "fallback": "Inconclusive: Coreagent(claude-opus-4-5) | anthropic/claude-opus-4-5-20251101 | max_steps=200 scored above Claude Code (claude-sonnet-4-5-20250929) | claude-sonnet-4-5-20250929 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1981,6 +2361,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.436,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "Core Agent Opus 4.5 high | claude-opus-4-5-20251101 | max_steps=40,reasoning_effort=high",
+        "fallback": "Inconclusive: Core Agent Opus 4.5 high | claude-opus-4-5-20251101 | max_steps=40,reasoning_effort=high scored above Core Agent Opus 4.5 | claude-opus-4-5-20251101 | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2000,6 +2386,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4631,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "Core-Agent(Deepseek-R1) | openrouter/deepseek/deepseek-r1 | max_steps=40,openrouter_provider_only=fireworks/fp8",
+        "fallback": "Inconclusive: Core-Agent(Deepseek-R1) | openrouter/deepseek/deepseek-r1 | max_steps=40,openrouter_provider_only=fireworks/fp8 scored above HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=4 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2019,6 +2411,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.1775,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | together_ai/deepseek-ai/DeepSeek-R1 | budget=4",
+        "fallback": "Inconclusive: HAL Generalist Agent | together_ai/deepseek-ai/DeepSeek-R1 | budget=4 scored above Core-Agent(Deepseek-R1) | openrouter/deepseek/deepseek-r1 | max_steps=40,openrouter_provider_only=fireworks/fp8 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2038,6 +2436,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.44,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10",
+        "fallback": "Inconclusive: HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10 scored above HAL Generalist Agent(gpt4.1) | openai/gpt-4.1-2025-04-14 | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2057,6 +2461,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3325,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL-Generalist-Agent(Claude-Sonnet-4-5) | anthropic/claude-sonnet-4-5 | max_steps=40",
+        "fallback": "Inconclusive: HAL-Generalist-Agent(Claude-Sonnet-4-5) | anthropic/claude-sonnet-4-5 | max_steps=40 scored above HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2076,6 +2486,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4626,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10,reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=10,reasoning_effort=high scored above Hal Generalist Agent Opus 4.5 high | claude-opus-4-5-20251101 | max_steps=40,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2095,6 +2511,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4131,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=4",
+        "fallback": "Inconclusive: HAL Generalist Agent | claude-3-7-sonnet-20250219 | budget=4 scored above HAL Generalist Agent | gemini/gemini-2.5-pro-preview-03-25 | budget=4 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2114,6 +2536,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3981,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | gemini/gemini-2.0-flash | budget=4",
+        "fallback": "Inconclusive: HAL Generalist Agent | gemini/gemini-2.0-flash | budget=4 scored above HAL Generalist Agent | together_ai/deepseek-ai/DeepSeek-R1 | budget=4 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2133,6 +2561,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.2462,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent(Deepseek-V3-0324) | openrouter/deepseek/deepseek-chat-v3-0324 | max_steps=40",
+        "fallback": "Inconclusive: HAL Generalist Agent(Deepseek-V3-0324) | openrouter/deepseek/deepseek-chat-v3-0324 | max_steps=40 scored above HAL Generalist Agent | gemini/gemini-2.0-flash | budget=4 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2152,6 +2586,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3497,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | gemini/gemini-2.5-pro-preview-03-25 | budget=4",
+        "fallback": "Inconclusive: HAL Generalist Agent | gemini/gemini-2.5-pro-preview-03-25 | budget=4 scored above Hal Generalist Agent(Gemini-2.0-flash) | gemini/gemini-2.0-flash | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2171,6 +2611,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4522,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | google/gemini-3-pro-preview | max_steps=40",
+        "fallback": "Inconclusive: HAL Generalist Agent | google/gemini-3-pro-preview | max_steps=40 scored above HAL Generalist Agent | openrouter/anthropic/claude-opus-4.1 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2190,6 +2636,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4472,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | google/gemini-3-pro-preview | max_steps=40",
+        "fallback": "Inconclusive: HAL Generalist Agent | google/gemini-3-pro-preview | max_steps=40 scored above HAL Generalist Agent(o4-mini-high) | openai/o4-mini-2025-04-16 | max_steps=40,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2209,6 +2661,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.2463,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent(o4-mini-low) | openai/o4-mini-2025-04-16 | max_steps=40,reasoning_effort=low",
+        "fallback": "Inconclusive: HAL Generalist Agent(o4-mini-low) | openai/o4-mini-2025-04-16 | max_steps=40,reasoning_effort=low scored above HAL Generalist Agent | gpt-4.1-2025-04-14 | budget=4 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2228,6 +2686,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3947,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | o3-2025-04-16 | budget=4",
+        "fallback": "Inconclusive: HAL Generalist Agent | o3-2025-04-16 | budget=4 scored above HAL Generalist Agent | o4-mini-2025-04-16 | budget=4,reasoning_effort=low in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2247,6 +2711,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4235,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | o3-2025-04-16 | budget=4",
+        "fallback": "Inconclusive: HAL Generalist Agent | o3-2025-04-16 | budget=4 scored above HAL Generalist Agent(o4-mini-low) | openai/o4-mini-2025-04-16 | max_steps=40,reasoning_effort=low in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2266,6 +2736,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4457,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent | openrouter/anthropic/claude-opus-4.1 | reasoning_effort=high scored above Hal Generalist Agent Opus 4.5 | claude-opus-4-5-20251101 | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2285,6 +2761,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4171,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | openrouter/openai/gpt-oss-120b | ",
+        "fallback": "Inconclusive: HAL Generalist Agent | openrouter/openai/gpt-oss-120b |  scored above HAL Generalist Agent | openrouter/openai/gpt-oss-120b | reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2304,6 +2786,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.39,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | openrouter/openai/gpt-oss-120b | ",
+        "fallback": "Inconclusive: HAL Generalist Agent | openrouter/openai/gpt-oss-120b |  scored above HAL Generalist Agent | together_ai/deepseek-ai/DeepSeek-V3 | budget=4 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2323,6 +2811,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4264,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent | openrouter/openai/gpt-oss-120b | reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent | openrouter/openai/gpt-oss-120b | reasoning_effort=high scored above HAL Generalist Agent(Deepseek-R1-0528) | openrouter/deepseek/deepseek-r1-0528 | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2342,6 +2836,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4007,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent(Deepseek-R1-0528) | openrouter/deepseek/deepseek-r1-0528 | max_steps=40",
+        "fallback": "Inconclusive: HAL Generalist Agent(Deepseek-R1-0528) | openrouter/deepseek/deepseek-r1-0528 | max_steps=40 scored above HAL Generalist Agent(Deepseek-V3-0324) | openrouter/deepseek/deepseek-chat-v3-0324 | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2361,6 +2861,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4315,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent(gpt4.1) | openai/gpt-4.1-2025-04-14 | max_steps=40",
+        "fallback": "Inconclusive: HAL Generalist Agent(gpt4.1) | openai/gpt-4.1-2025-04-14 | max_steps=40 scored above HAL Generalist Agent(o3-medium) | o3-2025-04-16 | max_steps=40,reasoning_effort=medium in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2380,6 +2886,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3447,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent(o3-medium) | o3-2025-04-16 | max_steps=40,reasoning_effort=medium",
+        "fallback": "Inconclusive: HAL Generalist Agent(o3-medium) | o3-2025-04-16 | max_steps=40,reasoning_effort=medium scored above coreagent | openai/o3-mini-2025-01-31 | reasoning_effort=low in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2399,6 +2911,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4496,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent(sonnet 3.7) | openrouter/anthropic/claude-3.7-sonnet | max_steps=40",
+        "fallback": "Inconclusive: HAL Generalist Agent(sonnet 3.7) | openrouter/anthropic/claude-3.7-sonnet | max_steps=40 scored above Hal Generalist Agent Opus 4.5 high | claude-opus-4-5-20251101 | max_steps=40,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2418,6 +2936,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4493,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL-Generalist-Agent(Claude-Sonnet-4-5) | anthropic/claude-sonnet-4-5 | max_steps=40",
+        "fallback": "Inconclusive: HAL-Generalist-Agent(Claude-Sonnet-4-5) | anthropic/claude-sonnet-4-5 | max_steps=40 scored above Hal Generalist Agent Opus 4.5 | claude-opus-4-5-20251101 | max_steps=40 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -2437,10 +2961,20 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.1826,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "Hal Generalist Agent(Gemini-2.0-flash) | gemini/gemini-2.0-flash | max_steps=40",
+        "fallback": "Inconclusive: Hal Generalist Agent(Gemini-2.0-flash) | gemini/gemini-2.0-flash | max_steps=40 scored above Hal Generalist Agent(Deepseek-R1) | openrouter/deepseek/deepseek-r1 | max_steps=40,openrouter_provider_only=fireworks/fp8 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       }
     ],
     "notes": [
+      {
+        "level": "info",
+        "message": "rank intervals/reversals use tie_handling='stable'; 'stable' (ordinal, headline order) is the convention most favorable to the displayed ordering (paper §3.3); 'midrank' and 'random' are neutral conventions."
+      },
       {
         "level": "info",
         "message": "pairwise results are descriptive reporting with uncertainty; no multiplicity control is applied (contract §3, Gate 2 stance). Multiplicity adjustment would widen every interval and cannot create separations the unadjusted intervals lack."
@@ -2464,7 +2998,7 @@
     "notes": []
   },
   "planning": {
-    "status": "Supported",
+    "status": "Qualified",
     "delta": 0.05,
     "sigma_d_quartiles": [
       0.39822840002423043,
@@ -2476,17 +3010,21 @@
       "median": 713.534410202273,
       "q3": 873.4271034333816
     },
-    "total_cost": 56161.2231254056,
-    "incremental_cost": 52619.3406254056,
-    "cost_status": "Supported",
+    "total_cost": null,
+    "incremental_cost": null,
+    "cost_status": "Not Assessable",
     "assumptions": [
-      "sigma_d is estimable from the pilot's paired differences and carries to future tasks",
+      "conditional on realized sigma_d structure unchanged as tasks are added (task-resampling estimand)",
       "future tasks are comparable to the pilot's task population",
       "costs extrapolate at the declared unit price (order-of-magnitude only)",
       "task dependence is not severe enough to break the normal-approximation calculation"
     ],
     "tasks_not_runs": "additional runs of the same tasks are not additional tasks: re-running reduces only the run-to-run component and cannot cross the task-sampling floor (paper §7)",
     "notes": [
+      {
+        "level": "warning",
+        "message": "cost not estimable from this input (missing cost column or undeclared cost semantics); task counts only — no cost figure is fabricated (contract §6 assumption gating)"
+      },
       {
         "level": "info",
         "message": "additional runs of the same tasks are not additional tasks: re-running reduces only the run-to-run component and cannot cross the task-sampling floor (paper §7)"
@@ -2495,11 +3033,11 @@
   },
   "manifest": {
     "tool": "threegates",
-    "tool_version": "0.1.0.dev0",
+    "tool_version": "0.1.0",
     "contract_version": "1.0",
-    "created_at": "2026-10-23T04:13:01.977167+00:00",
+    "created_at": "2026-12-29T04:42:28.808237+00:00",
     "input_sha256": "91568afae92a7903387a353a247608fff868f3bf764553c1e39bdad69c6001c9",
-    "input_source": "examples/corebench_hard_results.csv",
+    "input_source": "threegates/examples/corebench_hard_results.csv",
     "python_version": "3.12.3",
     "platform": "linux",
     "dependencies": {
@@ -2513,7 +3051,12 @@
       "strata": [
         "answer_type"
       ],
-      "cost_semantics": "per task-run"
+      "cost_semantics": null,
+      "tie_handling": "stable",
+      "sensitivity_robust": null,
+      "target_estimand": null,
+      "external_validation": null,
+      "failure_costs": null
     },
     "data_summary": {
       "rows": 2970,

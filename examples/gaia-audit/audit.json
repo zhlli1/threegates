@@ -1,5 +1,5 @@
 {
-  "headline": "0 of 35 adjacent-rank pairs are design-resolvable at delta = 0.05",
+  "headline": "0 of 35 adjacent-rank pairs are design-resolvable at delta = 0.05 (retrospective diagnostic; MDE <= delta is a design condition, not superiority evidence)",
   "status": "Qualified",
   "coverage": [
     {
@@ -444,260 +444,350 @@
     "n_pairs": 630,
     "n_pairs_resolvable": 0,
     "median_mde": 0.12278358833196137,
-    "median_rank_width": 9.0,
+    "median_rank_width": 8.5,
     "median_reversal_probability": 0.3717,
+    "tie_handling": "stable",
+    "groups": [
+      [
+        "HAL Generalist Agent (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,provider=anthropic",
+        "HAL Generalist Agent (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,provider=anthropic,reasoning_effort=high"
+      ],
+      [
+        "HAL Generalist Agent (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic,reasoning_effort=high",
+        "HAL Generalist Agent (claude-opus-4-20250514) | claude-opus-4-20250514 | budget=99999,provider=anthropic,reasoning_effort=high",
+        "HAL Generalist Agent (claude-3-7-sonnet-20250219 high) | claude-3-7-sonnet-20250219 | budget=99999,reasoning_effort=high",
+        "HAL Generalist Agent (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic",
+        "HF Open Deep Research (gpt-5-2025-08-07) | gpt-5-2025-08-07 | budget=99999"
+      ],
+      [
+        "HAL Generalist Agent (gpt-5-2025-08-07) | gpt-5-2025-08-07 | budget=99999",
+        "HAL Generalist Agent (o4-mini-2025-04-16 low) | o4-mini-2025-04-16 | budget=99999,reasoning_effort=low",
+        "HF Open Deep Research (claude-opus-4) | openrouter/anthropic/claude-opus-4 | budget=99999",
+        "HAL Generalist Agent (claude-3-7-sonnet-20250219) | claude-3-7-sonnet-20250219 | budget=99999",
+        "HAL Generalist Agent (Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40",
+        "HF Open Deep Research (o4-mini-2025-04-16 high) | o4-mini-2025-04-16 | reasoning_effort=high",
+        "HAL Generalist Agent (o4-mini-2025-04-16 high) | o4-mini-2025-04-16 | reasoning_effort=high",
+        "HF Open Deep Research (gpt-4.1-2025-04-14) | gpt-4.1-2025-04-14 | "
+      ],
+      [
+        "HAL Generalist Agent (gpt-4.1-2025-04-14) | openai/gpt-4.1-2025-04-14 | ",
+        "HF Open Deep Research (o4-mini-2025-04-16 low) | o4-mini-2025-04-16 | reasoning_effort=low",
+        "HAL Generalist Agent (o3-mini-2025-01-31 high) | o3-mini-2025-01-31 | reasoning_effort=high"
+      ],
+      [
+        "HF Open Deep Research (claude-3-7-sonnet-20250219) | claude-3-7-sonnet-20250219 | ",
+        "HAL Generalist Agent (DeepSeek-V3) | together_ai/deepseek-ai/DeepSeek-V3 | ",
+        "HF Open Deep Research (claude-3-7-sonnet-20250219 high) | claude-3-7-sonnet-20250219 | reasoning_effort=high",
+        "HAL Generalist Agent (o3-mini-2025-01-31 low) | o3-mini-2025-01-31 | reasoning_effort=low",
+        "HAL Generalist Agent (gemini-2.0-flash) | gemini/gemini-2.0-flash | ",
+        "HF Open Deep Research (o3-2025-04-16) | o3-2025-04-16 | ",
+        "HF Open Deep Research (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,reasoning_effort=high",
+        "HF Open Deep Research (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999",
+        "HAL Generalist Agent (claude-opus-4-20250514) | claude-opus-4-20250514 | budget=99999,provider=anthropic",
+        "HAL Generalist Agent (deepseek-ai/DeepSeek-R1) | together_ai/deepseek-ai/DeepSeek-R1 | ",
+        "HAL Generalist Agent (o3-2025-04-16) | o3-2025-04-16 | budget=99999,reasoning_effort=medium",
+        "HF Open Deep Research (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999"
+      ],
+      [
+        "HF Open Deep Research (deepseek-ai/DeepSeek-V3) | together_ai/deepseek-ai/DeepSeek-V3 | ",
+        "HF Open Deep Research (claude-opus-4.1 high) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic,reasoning={'max_tokens': 4096}",
+        "HF Open Deep Research (deepseek-ai/DeepSeek-R1) | together_ai/deepseek-ai/DeepSeek-R1 | ",
+        "HAL Generalist Agent (deepseek-chat-v3-0324) | openrouter/deepseek/deepseek-chat-v3-0324 | budget=99999,provider=deepseek"
+      ],
+      [
+        "HF Open Deep Research (gemini-2.0-flash) | gemini/gemini-2.0-flash | ",
+        "HF Open Deep Research (o3-mini-2025-01-31 high) | o3-mini-2025-01-31 | reasoning_effort=high"
+      ]
+    ],
+    "group_status": "descriptive summaries of observed uncertainty; not equivalence classes, not simultaneous confidence sets; a boundary does not establish that every cross-group pair differs",
     "ranks": [
       {
         "config": "HAL Generalist Agent (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,provider=anthropic",
         "point_rank": 1,
         "rank_lo": 1.0,
         "rank_hi": 2.0,
-        "rank_width": 1.0
+        "rank_width": 1.0,
+        "group": 1
       },
       {
         "config": "HAL Generalist Agent (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,provider=anthropic,reasoning_effort=high",
         "point_rank": 2,
         "rank_lo": 1.0,
-        "rank_hi": 4.5,
-        "rank_width": 3.5
+        "rank_hi": 4.0,
+        "rank_width": 3.0,
+        "group": 1
       },
       {
         "config": "HAL Generalist Agent (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic,reasoning_effort=high",
         "point_rank": 3,
         "rank_lo": 2.0,
         "rank_hi": 6.0,
-        "rank_width": 4.0
+        "rank_width": 4.0,
+        "group": 2
       },
       {
         "config": "HAL Generalist Agent (claude-opus-4-20250514) | claude-opus-4-20250514 | budget=99999,provider=anthropic,reasoning_effort=high",
         "point_rank": 4,
         "rank_lo": 3.0,
-        "rank_hi": 9.5,
-        "rank_width": 6.5
+        "rank_hi": 9.0,
+        "rank_width": 6.0,
+        "group": 2
       },
       {
         "config": "HAL Generalist Agent (claude-3-7-sonnet-20250219 high) | claude-3-7-sonnet-20250219 | budget=99999,reasoning_effort=high",
         "point_rank": 5,
         "rank_lo": 2.0,
         "rank_hi": 10.0,
-        "rank_width": 8.0
+        "rank_width": 8.0,
+        "group": 2
       },
       {
         "config": "HAL Generalist Agent (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic",
         "point_rank": 6,
         "rank_lo": 3.0,
         "rank_hi": 10.0,
-        "rank_width": 7.0
+        "rank_width": 7.0,
+        "group": 2
       },
       {
         "config": "HF Open Deep Research (gpt-5-2025-08-07) | gpt-5-2025-08-07 | budget=99999",
         "point_rank": 7,
         "rank_lo": 3.0,
         "rank_hi": 11.0,
-        "rank_width": 8.0
+        "rank_width": 8.0,
+        "group": 2
       },
       {
         "config": "HAL Generalist Agent (gpt-5-2025-08-07) | gpt-5-2025-08-07 | budget=99999",
         "point_rank": 8,
-        "rank_lo": 4.5,
+        "rank_lo": 5.0,
         "rank_hi": 14.0,
-        "rank_width": 9.5
+        "rank_width": 9.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent (o4-mini-2025-04-16 low) | o4-mini-2025-04-16 | budget=99999,reasoning_effort=low",
         "point_rank": 9,
         "rank_lo": 5.0,
         "rank_hi": 15.0,
-        "rank_width": 10.0
+        "rank_width": 10.0,
+        "group": 3
       },
       {
         "config": "HF Open Deep Research (claude-opus-4) | openrouter/anthropic/claude-opus-4 | budget=99999",
         "point_rank": 10,
         "rank_lo": 6.0,
         "rank_hi": 15.0,
-        "rank_width": 9.0
+        "rank_width": 9.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent (claude-3-7-sonnet-20250219) | claude-3-7-sonnet-20250219 | budget=99999",
         "point_rank": 11,
-        "rank_lo": 6.5,
+        "rank_lo": 7.0,
         "rank_hi": 16.0,
-        "rank_width": 9.5
+        "rank_width": 9.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent (Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40",
         "point_rank": 12,
         "rank_lo": 6.0,
         "rank_hi": 16.0,
-        "rank_width": 10.0
+        "rank_width": 10.0,
+        "group": 3
       },
       {
         "config": "HF Open Deep Research (o4-mini-2025-04-16 high) | o4-mini-2025-04-16 | reasoning_effort=high",
         "point_rank": 13,
         "rank_lo": 7.0,
         "rank_hi": 16.0,
-        "rank_width": 9.0
+        "rank_width": 9.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent (o4-mini-2025-04-16 high) | o4-mini-2025-04-16 | reasoning_effort=high",
         "point_rank": 14,
-        "rank_lo": 7.5,
+        "rank_lo": 8.0,
         "rank_hi": 17.0,
-        "rank_width": 9.5
+        "rank_width": 9.0,
+        "group": 3
       },
       {
         "config": "HF Open Deep Research (gpt-4.1-2025-04-14) | gpt-4.1-2025-04-14 | ",
         "point_rank": 15,
         "rank_lo": 11.0,
         "rank_hi": 18.0,
-        "rank_width": 7.0
+        "rank_width": 7.0,
+        "group": 3
       },
       {
         "config": "HAL Generalist Agent (gpt-4.1-2025-04-14) | openai/gpt-4.1-2025-04-14 | ",
         "point_rank": 16,
-        "rank_lo": 11.5,
+        "rank_lo": 12.0,
         "rank_hi": 18.0,
-        "rank_width": 6.5
+        "rank_width": 6.0,
+        "group": 4
       },
       {
         "config": "HF Open Deep Research (o4-mini-2025-04-16 low) | o4-mini-2025-04-16 | reasoning_effort=low",
         "point_rank": 17,
         "rank_lo": 13.0,
         "rank_hi": 18.0,
-        "rank_width": 5.0
+        "rank_width": 5.0,
+        "group": 4
       },
       {
         "config": "HAL Generalist Agent (o3-mini-2025-01-31 high) | o3-mini-2025-01-31 | reasoning_effort=high",
         "point_rank": 18,
-        "rank_lo": 13.0,
+        "rank_lo": 14.0,
         "rank_hi": 19.0,
-        "rank_width": 6.0
+        "rank_width": 5.0,
+        "group": 4
       },
       {
         "config": "HF Open Deep Research (claude-3-7-sonnet-20250219) | claude-3-7-sonnet-20250219 | ",
         "point_rank": 19,
         "rank_lo": 18.0,
-        "rank_hi": 27.0,
-        "rank_width": 9.0
+        "rank_hi": 26.0,
+        "rank_width": 8.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent (DeepSeek-V3) | together_ai/deepseek-ai/DeepSeek-V3 | ",
         "point_rank": 20,
         "rank_lo": 19.0,
         "rank_hi": 27.0,
-        "rank_width": 8.0
+        "rank_width": 8.0,
+        "group": 5
       },
       {
         "config": "HF Open Deep Research (claude-3-7-sonnet-20250219 high) | claude-3-7-sonnet-20250219 | reasoning_effort=high",
         "point_rank": 21,
         "rank_lo": 19.0,
         "rank_hi": 28.0,
-        "rank_width": 9.0
+        "rank_width": 9.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent (o3-mini-2025-01-31 low) | o3-mini-2025-01-31 | reasoning_effort=low",
         "point_rank": 22,
         "rank_lo": 19.0,
-        "rank_hi": 30.5,
-        "rank_width": 11.5
+        "rank_hi": 30.0,
+        "rank_width": 11.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent (gemini-2.0-flash) | gemini/gemini-2.0-flash | ",
         "point_rank": 23,
         "rank_lo": 19.0,
         "rank_hi": 31.0,
-        "rank_width": 12.0
+        "rank_width": 12.0,
+        "group": 5
       },
       {
         "config": "HF Open Deep Research (o3-2025-04-16) | o3-2025-04-16 | ",
         "point_rank": 24,
         "rank_lo": 19.0,
         "rank_hi": 31.0,
-        "rank_width": 12.0
+        "rank_width": 12.0,
+        "group": 5
       },
       {
         "config": "HF Open Deep Research (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,reasoning_effort=high",
         "point_rank": 25,
         "rank_lo": 20.0,
-        "rank_hi": 31.5,
-        "rank_width": 11.5
+        "rank_hi": 31.0,
+        "rank_width": 11.0,
+        "group": 5
       },
       {
         "config": "HF Open Deep Research (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999",
         "point_rank": 26,
         "rank_lo": 20.0,
         "rank_hi": 32.0,
-        "rank_width": 12.0
+        "rank_width": 12.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent (claude-opus-4-20250514) | claude-opus-4-20250514 | budget=99999,provider=anthropic",
         "point_rank": 27,
         "rank_lo": 20.0,
-        "rank_hi": 33.5,
-        "rank_width": 13.5
+        "rank_hi": 33.0,
+        "rank_width": 13.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent (deepseek-ai/DeepSeek-R1) | together_ai/deepseek-ai/DeepSeek-R1 | ",
         "point_rank": 28,
         "rank_lo": 21.0,
-        "rank_hi": 32.5,
-        "rank_width": 11.5
+        "rank_hi": 32.0,
+        "rank_width": 11.0,
+        "group": 5
       },
       {
         "config": "HAL Generalist Agent (o3-2025-04-16) | o3-2025-04-16 | budget=99999,reasoning_effort=medium",
         "point_rank": 29,
-        "rank_lo": 22.5,
+        "rank_lo": 23.0,
         "rank_hi": 33.0,
-        "rank_width": 10.5
+        "rank_width": 10.0,
+        "group": 5
       },
       {
         "config": "HF Open Deep Research (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999",
         "point_rank": 30,
-        "rank_lo": 22.5,
-        "rank_hi": 33.5,
-        "rank_width": 11.0
+        "rank_lo": 23.0,
+        "rank_hi": 33.0,
+        "rank_width": 10.0,
+        "group": 5
       },
       {
         "config": "HF Open Deep Research (deepseek-ai/DeepSeek-V3) | together_ai/deepseek-ai/DeepSeek-V3 | ",
         "point_rank": 31,
-        "rank_lo": 22.98750000000011,
+        "rank_lo": 23.0,
         "rank_hi": 33.0,
-        "rank_width": 10.01249999999989
+        "rank_width": 10.0,
+        "group": 6
       },
       {
         "config": "HF Open Deep Research (claude-opus-4.1 high) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic,reasoning={'max_tokens': 4096}",
         "point_rank": 32,
-        "rank_lo": 26.0,
+        "rank_lo": 27.0,
         "rank_hi": 35.0,
-        "rank_width": 9.0
+        "rank_width": 8.0,
+        "group": 6
       },
       {
         "config": "HF Open Deep Research (deepseek-ai/DeepSeek-R1) | together_ai/deepseek-ai/DeepSeek-R1 | ",
         "point_rank": 33,
-        "rank_lo": 27.5,
+        "rank_lo": 28.0,
         "rank_hi": 35.0,
-        "rank_width": 7.5
+        "rank_width": 7.0,
+        "group": 6
       },
       {
         "config": "HAL Generalist Agent (deepseek-chat-v3-0324) | openrouter/deepseek/deepseek-chat-v3-0324 | budget=99999,provider=deepseek",
         "point_rank": 34,
         "rank_lo": 30.0,
         "rank_hi": 36.0,
-        "rank_width": 6.0
+        "rank_width": 6.0,
+        "group": 6
       },
       {
         "config": "HF Open Deep Research (gemini-2.0-flash) | gemini/gemini-2.0-flash | ",
         "point_rank": 35,
         "rank_lo": 32.0,
         "rank_hi": 36.0,
-        "rank_width": 4.0
+        "rank_width": 4.0,
+        "group": 7
       },
       {
         "config": "HF Open Deep Research (o3-mini-2025-01-31 high) | o3-mini-2025-01-31 | reasoning_effort=high",
         "point_rank": 36,
-        "rank_lo": 33.5,
+        "rank_lo": 34.0,
         "rank_hi": 36.0,
-        "rank_width": 2.5
+        "rank_width": 2.0,
+        "group": 7
       }
     ],
     "adjacent_pairs": [
@@ -718,6 +808,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4705,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40",
+        "fallback": "Inconclusive: HAL Generalist Agent (Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40 scored above HAL Generalist Agent (claude-3-7-sonnet-20250219) | claude-3-7-sonnet-20250219 | budget=99999 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -737,6 +833,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4352,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40",
+        "fallback": "Inconclusive: HAL Generalist Agent (Claude-Haiku-4-5) | claude-haiku-4-5 | max_steps=40 scored above HF Open Deep Research (o4-mini-2025-04-16 high) | o4-mini-2025-04-16 | reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -756,6 +858,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.428,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (DeepSeek-V3) | together_ai/deepseek-ai/DeepSeek-V3 | ",
+        "fallback": "Inconclusive: HAL Generalist Agent (DeepSeek-V3) | together_ai/deepseek-ai/DeepSeek-V3 |  scored above HF Open Deep Research (claude-3-7-sonnet-20250219 high) | claude-3-7-sonnet-20250219 | reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -775,6 +883,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4264,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (claude-3-7-sonnet-20250219) | claude-3-7-sonnet-20250219 | ",
+        "fallback": "Inconclusive: HF Open Deep Research (claude-3-7-sonnet-20250219) | claude-3-7-sonnet-20250219 |  scored above HAL Generalist Agent (DeepSeek-V3) | together_ai/deepseek-ai/DeepSeek-V3 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -794,6 +908,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4166,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (claude-opus-4-20250514) | claude-opus-4-20250514 | budget=99999,provider=anthropic,reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent (claude-opus-4-20250514) | claude-opus-4-20250514 | budget=99999,provider=anthropic,reasoning_effort=high scored above HAL Generalist Agent (claude-3-7-sonnet-20250219 high) | claude-3-7-sonnet-20250219 | budget=99999,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -813,6 +933,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4738,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (claude-3-7-sonnet-20250219 high) | claude-3-7-sonnet-20250219 | budget=99999,reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent (claude-3-7-sonnet-20250219 high) | claude-3-7-sonnet-20250219 | budget=99999,reasoning_effort=high scored above HAL Generalist Agent (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -832,6 +958,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3738,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (claude-opus-4) | openrouter/anthropic/claude-opus-4 | budget=99999",
+        "fallback": "Inconclusive: HF Open Deep Research (claude-opus-4) | openrouter/anthropic/claude-opus-4 | budget=99999 scored above HAL Generalist Agent (claude-3-7-sonnet-20250219) | claude-3-7-sonnet-20250219 | budget=99999 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -851,6 +983,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4733,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (claude-opus-4-20250514) | claude-opus-4-20250514 | budget=99999,provider=anthropic",
+        "fallback": "Inconclusive: HAL Generalist Agent (claude-opus-4-20250514) | claude-opus-4-20250514 | budget=99999,provider=anthropic scored above HAL Generalist Agent (deepseek-ai/DeepSeek-R1) | together_ai/deepseek-ai/DeepSeek-R1 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -870,6 +1008,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4202,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999",
+        "fallback": "Inconclusive: HF Open Deep Research (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999 scored above HAL Generalist Agent (claude-opus-4-20250514) | claude-opus-4-20250514 | budget=99999,provider=anthropic in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -889,6 +1033,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.1347,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic,reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic,reasoning_effort=high scored above HAL Generalist Agent (claude-opus-4-20250514) | claude-opus-4-20250514 | budget=99999,provider=anthropic,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -908,6 +1058,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3373,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic",
+        "fallback": "Inconclusive: HAL Generalist Agent (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic scored above HF Open Deep Research (gpt-5-2025-08-07) | gpt-5-2025-08-07 | budget=99999 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -927,6 +1083,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.2385,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,provider=anthropic,reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,provider=anthropic,reasoning_effort=high scored above HAL Generalist Agent (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -946,6 +1108,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.0777,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,provider=anthropic",
+        "fallback": "Inconclusive: HAL Generalist Agent (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,provider=anthropic scored above HAL Generalist Agent (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,provider=anthropic,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -965,6 +1133,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3002,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (deepseek-ai/DeepSeek-R1) | together_ai/deepseek-ai/DeepSeek-R1 | ",
+        "fallback": "Inconclusive: HAL Generalist Agent (deepseek-ai/DeepSeek-R1) | together_ai/deepseek-ai/DeepSeek-R1 |  scored above HAL Generalist Agent (o3-2025-04-16) | o3-2025-04-16 | budget=99999,reasoning_effort=medium in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -984,6 +1158,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.2186,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (deepseek-ai/DeepSeek-R1) | together_ai/deepseek-ai/DeepSeek-R1 | ",
+        "fallback": "Inconclusive: HF Open Deep Research (deepseek-ai/DeepSeek-R1) | together_ai/deepseek-ai/DeepSeek-R1 |  scored above HAL Generalist Agent (deepseek-chat-v3-0324) | openrouter/deepseek/deepseek-chat-v3-0324 | budget=99999,provider=deepseek in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1003,6 +1183,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.1998,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (deepseek-chat-v3-0324) | openrouter/deepseek/deepseek-chat-v3-0324 | budget=99999,provider=deepseek",
+        "fallback": "Inconclusive: HAL Generalist Agent (deepseek-chat-v3-0324) | openrouter/deepseek/deepseek-chat-v3-0324 | budget=99999,provider=deepseek scored above HF Open Deep Research (gemini-2.0-flash) | gemini/gemini-2.0-flash |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1022,6 +1208,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3718,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (o3-mini-2025-01-31 low) | o3-mini-2025-01-31 | reasoning_effort=low",
+        "fallback": "Inconclusive: HAL Generalist Agent (o3-mini-2025-01-31 low) | o3-mini-2025-01-31 | reasoning_effort=low scored above HAL Generalist Agent (gemini-2.0-flash) | gemini/gemini-2.0-flash |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1041,6 +1233,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4679,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (gemini-2.0-flash) | gemini/gemini-2.0-flash | ",
+        "fallback": "Inconclusive: HAL Generalist Agent (gemini-2.0-flash) | gemini/gemini-2.0-flash |  scored above HF Open Deep Research (o3-2025-04-16) | o3-2025-04-16 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1060,6 +1258,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.41,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (gpt-4.1-2025-04-14) | gpt-4.1-2025-04-14 | ",
+        "fallback": "Inconclusive: HF Open Deep Research (gpt-4.1-2025-04-14) | gpt-4.1-2025-04-14 |  scored above HAL Generalist Agent (gpt-4.1-2025-04-14) | openai/gpt-4.1-2025-04-14 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1079,6 +1283,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.329,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (gpt-4.1-2025-04-14) | openai/gpt-4.1-2025-04-14 | ",
+        "fallback": "Inconclusive: HAL Generalist Agent (gpt-4.1-2025-04-14) | openai/gpt-4.1-2025-04-14 |  scored above HF Open Deep Research (o4-mini-2025-04-16 low) | o4-mini-2025-04-16 | reasoning_effort=low in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1098,6 +1308,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3717,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (gpt-5-2025-08-07) | gpt-5-2025-08-07 | budget=99999",
+        "fallback": "Inconclusive: HAL Generalist Agent (gpt-5-2025-08-07) | gpt-5-2025-08-07 | budget=99999 scored above HAL Generalist Agent (o4-mini-2025-04-16 low) | o4-mini-2025-04-16 | budget=99999,reasoning_effort=low in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1117,6 +1333,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.1967,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (gpt-5-2025-08-07) | gpt-5-2025-08-07 | budget=99999",
+        "fallback": "Inconclusive: HF Open Deep Research (gpt-5-2025-08-07) | gpt-5-2025-08-07 | budget=99999 scored above HAL Generalist Agent (gpt-5-2025-08-07) | gpt-5-2025-08-07 | budget=99999 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1136,6 +1358,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4672,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (o3-2025-04-16) | o3-2025-04-16 | budget=99999,reasoning_effort=medium",
+        "fallback": "Inconclusive: HAL Generalist Agent (o3-2025-04-16) | o3-2025-04-16 | budget=99999,reasoning_effort=medium scored above HF Open Deep Research (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1155,6 +1383,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.0307,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (o3-mini-2025-01-31 high) | o3-mini-2025-01-31 | reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent (o3-mini-2025-01-31 high) | o3-mini-2025-01-31 | reasoning_effort=high scored above HF Open Deep Research (claude-3-7-sonnet-20250219) | claude-3-7-sonnet-20250219 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1174,6 +1408,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3681,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (o4-mini-2025-04-16 low) | o4-mini-2025-04-16 | reasoning_effort=low",
+        "fallback": "Inconclusive: HF Open Deep Research (o4-mini-2025-04-16 low) | o4-mini-2025-04-16 | reasoning_effort=low scored above HAL Generalist Agent (o3-mini-2025-01-31 high) | o3-mini-2025-01-31 | reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1193,6 +1433,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3273,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (claude-3-7-sonnet-20250219 high) | claude-3-7-sonnet-20250219 | reasoning_effort=high",
+        "fallback": "Inconclusive: HF Open Deep Research (claude-3-7-sonnet-20250219 high) | claude-3-7-sonnet-20250219 | reasoning_effort=high scored above HAL Generalist Agent (o3-mini-2025-01-31 low) | o3-mini-2025-01-31 | reasoning_effort=low in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1212,6 +1458,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.191,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (o4-mini-2025-04-16 high) | o4-mini-2025-04-16 | reasoning_effort=high",
+        "fallback": "Inconclusive: HAL Generalist Agent (o4-mini-2025-04-16 high) | o4-mini-2025-04-16 | reasoning_effort=high scored above HF Open Deep Research (gpt-4.1-2025-04-14) | gpt-4.1-2025-04-14 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1231,6 +1483,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3622,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (o4-mini-2025-04-16 high) | o4-mini-2025-04-16 | reasoning_effort=high",
+        "fallback": "Inconclusive: HF Open Deep Research (o4-mini-2025-04-16 high) | o4-mini-2025-04-16 | reasoning_effort=high scored above HAL Generalist Agent (o4-mini-2025-04-16 high) | o4-mini-2025-04-16 | reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1250,6 +1508,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4337,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HAL Generalist Agent (o4-mini-2025-04-16 low) | o4-mini-2025-04-16 | budget=99999,reasoning_effort=low",
+        "fallback": "Inconclusive: HAL Generalist Agent (o4-mini-2025-04-16 low) | o4-mini-2025-04-16 | budget=99999,reasoning_effort=low scored above HF Open Deep Research (claude-opus-4) | openrouter/anthropic/claude-opus-4 | budget=99999 in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1269,6 +1533,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3923,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (claude-opus-4.1 high) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic,reasoning={'max_tokens': 4096}",
+        "fallback": "Inconclusive: HF Open Deep Research (claude-opus-4.1 high) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic,reasoning={'max_tokens': 4096} scored above HF Open Deep Research (deepseek-ai/DeepSeek-R1) | together_ai/deepseek-ai/DeepSeek-R1 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1288,6 +1558,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.2144,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (deepseek-ai/DeepSeek-V3) | together_ai/deepseek-ai/DeepSeek-V3 | ",
+        "fallback": "Inconclusive: HF Open Deep Research (deepseek-ai/DeepSeek-V3) | together_ai/deepseek-ai/DeepSeek-V3 |  scored above HF Open Deep Research (claude-opus-4.1 high) | openrouter/anthropic/claude-opus-4.1 | budget=99999,provider=anthropic,reasoning={'max_tokens': 4096} in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1307,6 +1583,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4675,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999",
+        "fallback": "Inconclusive: HF Open Deep Research (claude-opus-4.1) | openrouter/anthropic/claude-opus-4.1 | budget=99999 scored above HF Open Deep Research (deepseek-ai/DeepSeek-V3) | together_ai/deepseek-ai/DeepSeek-V3 |  in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1326,6 +1608,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.4675,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999",
+        "fallback": "Inconclusive: HF Open Deep Research (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999 scored above HF Open Deep Research (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1345,6 +1633,12 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3109,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (o3-2025-04-16) | o3-2025-04-16 | ",
+        "fallback": "Inconclusive: HF Open Deep Research (o3-2025-04-16) | o3-2025-04-16 |  scored above HF Open Deep Research (claude-sonnet-4.5) | openrouter/anthropic/claude-sonnet-4.5 | budget=99999,reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       },
       {
@@ -1364,10 +1658,20 @@
         "resolvable": false,
         "adjacent": true,
         "reversal_probability": 0.3281,
+        "statistical_evidence": false,
+        "practical_superiority": false,
+        "licensed_level": "Observed",
+        "winner": "HF Open Deep Research (gemini-2.0-flash) | gemini/gemini-2.0-flash | ",
+        "fallback": "Inconclusive: HF Open Deep Research (gemini-2.0-flash) | gemini/gemini-2.0-flash |  scored above HF Open Deep Research (o3-mini-2025-01-31 high) | o3-mini-2025-01-31 | reasoning_effort=high in this run, but the paired interval includes zero; report the observed scores conditional on the stated protocol, not a ranking.",
+        "missing_for_next_level": "a paired interval excluding zero (Statistical)",
         "status": "Supported"
       }
     ],
     "notes": [
+      {
+        "level": "info",
+        "message": "rank intervals/reversals use tie_handling='stable'; 'stable' (ordinal, headline order) is the convention most favorable to the displayed ordering (paper §3.3); 'midrank' and 'random' are neutral conventions."
+      },
       {
         "level": "info",
         "message": "pairwise results are descriptive reporting with uncertainty; no multiplicity control is applied (contract §3, Gate 2 stance). Multiplicity adjustment would widen every interval and cannot create separations the unadjusted intervals lack."
@@ -1391,7 +1695,7 @@
     "notes": []
   },
   "planning": {
-    "status": "Supported",
+    "status": "Qualified",
     "delta": 0.05,
     "sigma_d_quartiles": [
       0.4999743604157353,
@@ -1403,17 +1707,21 @@
       "median": 995.0034312023889,
       "q3": 1148.6163676426827
     },
-    "total_cost": 28369.53783044251,
-    "incremental_cost": 23665.05783044251,
-    "cost_status": "Supported",
+    "total_cost": null,
+    "incremental_cost": null,
+    "cost_status": "Not Assessable",
     "assumptions": [
-      "sigma_d is estimable from the pilot's paired differences and carries to future tasks",
+      "conditional on realized sigma_d structure unchanged as tasks are added (task-resampling estimand)",
       "future tasks are comparable to the pilot's task population",
       "costs extrapolate at the declared unit price (order-of-magnitude only)",
       "task dependence is not severe enough to break the normal-approximation calculation"
     ],
     "tasks_not_runs": "additional runs of the same tasks are not additional tasks: re-running reduces only the run-to-run component and cannot cross the task-sampling floor (paper §7)",
     "notes": [
+      {
+        "level": "warning",
+        "message": "cost not estimable from this input (missing cost column or undeclared cost semantics); task counts only — no cost figure is fabricated (contract §6 assumption gating)"
+      },
       {
         "level": "info",
         "message": "additional runs of the same tasks are not additional tasks: re-running reduces only the run-to-run component and cannot cross the task-sampling floor (paper §7)"
@@ -1422,11 +1730,11 @@
   },
   "manifest": {
     "tool": "threegates",
-    "tool_version": "0.1.0.dev0",
+    "tool_version": "0.1.0",
     "contract_version": "1.0",
-    "created_at": "2026-10-23T04:13:14.280809+00:00",
+    "created_at": "2026-12-29T04:42:42.880039+00:00",
     "input_sha256": "3eefadb1331a5e47c3f48e85d2e663063cced595141e5b7388a7e56e6acd2e36",
-    "input_source": "examples/gaia_results.csv",
+    "input_source": "threegates/examples/gaia_results.csv",
     "python_version": "3.12.3",
     "platform": "linux",
     "dependencies": {
@@ -1440,7 +1748,12 @@
       "strata": [
         "difficulty"
       ],
-      "cost_semantics": "per task-run"
+      "cost_semantics": null,
+      "tie_handling": "stable",
+      "sensitivity_robust": null,
+      "target_estimand": null,
+      "external_validation": null,
+      "failure_costs": null
     },
     "data_summary": {
       "rows": 6104,

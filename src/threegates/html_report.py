@@ -81,14 +81,14 @@ Gate status: <span class="chip {{ g1.status_class }}">{{ g1.status }}</span>.</p
 adjacent pairs design-resolvable ({{ g2.n_pairs_resolvable }} of {{ g2.n_pairs }} pairs
 overall). Median MDE {{ "%.3f" | format(g2.median_mde) }}; median bootstrap rank interval
 spans {{ "%.0f" | format(g2.median_rank_width) }} positions; median adjacent reversal
-probability {{ "%.2f" | format(g2.median_reversal_probability) }}.
+probability {{ "%.2f" | format(g2.median_reversal_probability) }} (tie handling: {{ g2.tie_handling }}{% if g2.tie_handling == 'stable' %} — most favorable to the displayed ordering{% endif %}). Statistical evidence and practical superiority (LCB95 &gt; &delta;) are judged separately.
 Gate status: <span class="chip {{ g2.status_class }}">{{ g2.status }}</span>.</p>
 {{ fig_rank_intervals | safe }}
 {{ fig_gap_vs_mde | safe }}
 <table class="sortable">
   <tr><th>Adjacent pair</th><th class="num">Diff</th><th>95% interval</th>
       <th class="num">P(A&gt;B) tasks</th><th class="num">&sigma;<sub>d</sub></th>
-      <th class="num">MDE</th><th>Resolvable</th><th class="num">Reversal p</th><th>Status</th></tr>
+      <th class="num">Retrospective MDE</th><th>Resolvable</th><th>Licensed level</th><th class="num">Reversal p</th><th>Status</th></tr>
   {% for p in g2.adjacent_pairs %}
   <tr><td>{{ p.a }} vs {{ p.b }}</td>
     {% if p.mean_diff is not none %}
@@ -97,10 +97,10 @@ Gate status: <span class="chip {{ g2.status_class }}">{{ g2.status }}</span>.</p
       <td class="num">{{ "%.2f" | format(p.win_share) }}</td>
       <td class="num">{{ "%.3f" | format(p.sigma_d) }}</td>
       <td class="num">{{ "%.3f" | format(p.mde) }}</td>
-      <td>{{ "yes" if p.resolvable else "no" }}</td>
+      <td>{{ "yes" if p.resolvable else "no" }}</td><td>{{ p.licensed_level }}</td>
       <td class="num">{{ "%.2f" | format(p.reversal_probability) }}</td>
     {% else %}
-      <td colspan="7">—</td>
+      <td colspan="8">—</td>
     {% endif %}
       <td><span class="chip {{ p.status_class }}">{{ p.status }}</span></td></tr>
   {% endfor %}
@@ -108,8 +108,7 @@ Gate status: <span class="chip {{ g2.status_class }}">{{ g2.status }}</span>.</p
 <p class="note">Win shares are shares of shared tasks; the bootstrap share (in
 audit.json) is the fraction of resamples in which the first configuration's mean
 exceeds the second's — a bootstrap share, not a posterior probability.
-Design-resolvability is a property of the design at &alpha; = 0.05 and 80% power,
-not a guarantee about the realized data.</p>
+Design-resolvability is a retrospective diagnostic at realized variance (&alpha; = 0.05, 80% power), a design condition only — not prospective power analysis, not superiority evidence, not a guarantee about realized data. Anchor groups (audit.json) are descriptive, not equivalence classes.</p>
 
 <h2>Gate 3 — Validity for the decision</h2>
 {% if not g3.strata %}
@@ -129,7 +128,7 @@ No weighting is privileged as correct; the sensitivity is the finding.</p>
 {% endfor %}
 
 {% if planning %}
-<h2>Planning — the cost of resolution (scenario analysis)</h2>
+<h2>Planning — conditional pricing of resolution (scenario analysis)</h2>
 {% if planning.tasks_required %}
 <p>Resolving &delta; = {{ planning.delta }} at 80% power requires
 &asymp;{{ planning.tasks_median_fmt }} tasks at the median
@@ -139,7 +138,7 @@ IQR {{ "%.3f" | format(planning.sigma_d_quartiles[0]) }}–{{ "%.3f" | format(pl
 {% if planning.total_cost is not none %}
 <p>At the declared unit cost: &asymp;${{ planning.total_cost_fmt }} total
 (&asymp;${{ planning.incremental_cost_fmt }} incremental beyond the
-current design), order-of-magnitude only.</p>
+current design). Conditional, retrospective estimate under the task-resampling estimand at realized variance and recorded costs — not a required budget.</p>
 {% else %}
 <p>Costs are <strong>Not Assessable</strong> from this input; task counts only,
 no figure fabricated.</p>
