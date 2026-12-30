@@ -7,7 +7,7 @@ authors:
 version: 0.1.0
 date-released: 2026-12-28
 license: MIT
-repository-code: "https://github.com/OWNER/threegates"
+repository-code: "https://github.com/zhlli1/threegates"
 references:
   - type: article
     title: "Three Gates, Applied: An Evidence-to-Claim Audit of a Public Agent Leaderboard"

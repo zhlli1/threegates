@@ -100,7 +100,7 @@ If you use threegates in research, please cite the paper and the software
 version you used (each report's `manifest.json` records it):
 
 > Li, Z. *Three Gates, Applied: An Evidence-to-Claim Audit of a Public Agent
-> Leaderboard.* 2027. Software: threegates, https://github.com/OWNER/threegates
+> Leaderboard.* 2027. Software: threegates, https://github.com/zhlli1/threegates
 
 ## License
 
