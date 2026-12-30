@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>threegates audit — 0 of 35 adjacent-rank pairs are design-resolvable at delta = 0.05 (retrospective diagnostic; MDE &lt;= delta is a design condition, not superiority evidence)</title>
+<title>threegates audit — 0 of 35 adjacent-rank pairs are design-resolvable at delta = 0.05 (retrospective design-adequacy diagnostic; MDE vs delta does not decide practical licensing -- the interval does)</title>
 <style>
   body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
          margin: 2rem auto; max-width: 1080px; padding: 0 1rem; color: #1a1a1a; }
@@ -27,9 +27,9 @@
 </head>
 <body>
 <h1>threegates audit report</h1>
-<p class="headline"><strong>Headline: 0 of 35 adjacent-rank pairs are design-resolvable at delta = 0.05 (retrospective diagnostic; MDE &lt;= delta is a design condition, not superiority evidence).</strong></p>
+<p class="headline"><strong>Headline: 0 of 35 adjacent-rank pairs are design-resolvable at delta = 0.05 (retrospective design-adequacy diagnostic; MDE vs delta does not decide practical licensing -- the interval does).</strong></p>
 <p class="meta">Audit status: <span class="chip Qualified">Qualified</span>
-  &middot; tool 0.1.0 &middot; contract 1.0 &middot; 2026-12-29T04:42:42.880039+00:00</p>
+  &middot; tool 0.1.0 &middot; contract 1.0 &middot; 2026-12-30T04:09:39.320452+00:00</p>
 
 <h2>Audit summary — evidence coverage</h2>
 <table>
@@ -719,7 +719,7 @@ Gate status: <span class="chip Supported">Supported</span>.</p>
 <p class="note">Win shares are shares of shared tasks; the bootstrap share (in
 audit.json) is the fraction of resamples in which the first configuration's mean
 exceeds the second's — a bootstrap share, not a posterior probability.
-Design-resolvability is a retrospective diagnostic at realized variance (&alpha; = 0.05, 80% power), a design condition only — not prospective power analysis, not superiority evidence, not a guarantee about realized data. Anchor groups (audit.json) are descriptive, not equivalence classes.</p>
+Design-resolvability is a retrospective diagnostic at realized variance (&alpha; = 0.05, 80% power), a design-adequacy diagnostic only, not a practical-licensing condition — not prospective power analysis, not superiority evidence, not a guarantee about realized data. Anchor groups (audit.json) are descriptive, not equivalence classes.</p>
 
 <h2>Gate 3 — Validity for the decision</h2>
 
@@ -761,14 +761,14 @@ and data summary — hashes and metadata only, no raw results.</p>
   &#34;tool&#34;: &#34;threegates&#34;,
   &#34;tool_version&#34;: &#34;0.1.0&#34;,
   &#34;contract_version&#34;: &#34;1.0&#34;,
-  &#34;created_at&#34;: &#34;2026-12-29T04:42:42.880039+00:00&#34;,
+  &#34;created_at&#34;: &#34;2026-12-30T04:09:39.320452+00:00&#34;,
   &#34;input_sha256&#34;: &#34;3eefadb1331a5e47c3f48e85d2e663063cced595141e5b7388a7e56e6acd2e36&#34;,
-  &#34;input_source&#34;: &#34;threegates/examples/gaia_results.csv&#34;,
+  &#34;input_source&#34;: &#34;examples/gaia_results.csv&#34;,
   &#34;python_version&#34;: &#34;3.12.3&#34;,
   &#34;platform&#34;: &#34;linux&#34;,
   &#34;dependencies&#34;: {
     &#34;numpy&#34;: &#34;2.5.4&#34;,
-    &#34;pandas&#34;: &#34;3.1.0&#34;
+    &#34;pandas&#34;: &#34;3.1.2&#34;
   },
   &#34;parameters&#34;: {
     &#34;delta&#34;: 0.05,

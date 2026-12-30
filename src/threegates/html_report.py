@@ -108,7 +108,7 @@ Gate status: <span class="chip {{ g2.status_class }}">{{ g2.status }}</span>.</p
 <p class="note">Win shares are shares of shared tasks; the bootstrap share (in
 audit.json) is the fraction of resamples in which the first configuration's mean
 exceeds the second's — a bootstrap share, not a posterior probability.
-Design-resolvability is a retrospective diagnostic at realized variance (&alpha; = 0.05, 80% power), a design condition only — not prospective power analysis, not superiority evidence, not a guarantee about realized data. Anchor groups (audit.json) are descriptive, not equivalence classes.</p>
+Design-resolvability is a retrospective diagnostic at realized variance (&alpha; = 0.05, 80% power), a design-adequacy diagnostic only, not a practical-licensing condition — not prospective power analysis, not superiority evidence, not a guarantee about realized data. Anchor groups (audit.json) are descriptive, not equivalence classes.</p>
 
 <h2>Gate 3 — Validity for the decision</h2>
 {% if not g3.strata %}

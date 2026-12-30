@@ -66,3 +66,12 @@ third decimal even with a fixed seed).
   HAL release): reproduces the paper's headline numbers exactly
   (0/64 adjacent pairs resolvable at δ = 0.05; Gate 3: 58 reordered,
   max shift 17, 170 discordant pairs, 37 LOSO reversals).
+
+## [Unreleased] — 2026-12-29 final-revision alignment
+
+- Practical licensing is decided by the interval alone
+  (LCB95 > δ); MDE vs δ is reported separately as
+  `design_adequacy` / `design_adequacy_mde_le_delta`, a retrospective
+  design-adequacy diagnostic, not a licensing condition. Generalizable
+  wording scoped to the pre-specified, defensible design variations
+  examined (covered strata/estimands only).

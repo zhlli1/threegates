@@ -2,7 +2,7 @@
 
 Per pair, reported separately: estimated difference, difference interval,
 win shares, bootstrap share, retrospective design-resolvability
-(MDE <= delta; a design condition, never superiority evidence),
+(MDE vs delta: design-adequacy diagnostic, never superiority evidence, not a practical-licensing condition),
 statistical evidence (interval excludes zero) judged separately from
 practical superiority (LCB95 > delta), and the licensed claim level
 (paper §2.4). Plus bootstrap rank intervals under a declared tie
@@ -45,6 +45,7 @@ class PairResult:
     reversal_probability: float | None = None
     statistical_evidence: bool | None = None
     practical_superiority: bool | None = None
+    design_adequacy: bool | None = None  # MDE <= delta; diagnostic only
     licensed_level: str = "Observed"
     winner: str | None = None
     fallback: str = ""
@@ -57,7 +58,7 @@ class PairResult:
             "ci_excludes_zero", "win_share", "tie_share", "loss_share",
             "bootstrap_share_a_gt_b", "sigma_d", "mde", "resolvable",
             "adjacent", "reversal_probability", "statistical_evidence",
-            "practical_superiority", "licensed_level", "winner",
+            "practical_superiority", "design_adequacy", "licensed_level", "winner",
             "fallback", "missing_for_next_level",
         )}
         d["status"] = str(self.status)
@@ -318,6 +319,7 @@ def audit_gate2(
         lic = license_pair(p, delta=delta)
         p.statistical_evidence = lic.statistical_evidence
         p.practical_superiority = lic.practical_superiority
+        p.design_adequacy = lic.design_adequacy
         p.licensed_level = lic.level
         p.winner = lic.winner
         p.fallback = lic.fallback

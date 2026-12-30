@@ -1,8 +1,8 @@
 # threegates audit report
 
-**Headline: 0 of 35 adjacent-rank pairs are design-resolvable at delta = 0.05 (retrospective diagnostic; MDE <= delta is a design condition, not superiority evidence).**
+**Headline: 0 of 35 adjacent-rank pairs are design-resolvable at delta = 0.05 (retrospective design-adequacy diagnostic; MDE vs delta does not decide practical licensing -- the interval does).**
 
-Audit status: **Qualified** · tool 0.1.0 · contract 1.0 · 2026-12-29T04:42:42.880039+00:00
+Audit status: **Qualified** · tool 0.1.0 · contract 1.0 · 2026-12-30T04:09:39.320452+00:00
 
 ## Audit summary — evidence coverage
 

@@ -134,8 +134,8 @@ class AuditReport:
         return (
             f"{g2.n_adjacent_resolvable} of {g2.n_adjacent} adjacent-rank "
             f"pairs are design-resolvable at delta = {g2.delta} "
-            f"(retrospective diagnostic; MDE <= delta is a design "
-            f"condition, not superiority evidence)"
+            f"(retrospective design-adequacy diagnostic; MDE vs delta does "
+            f"not decide practical licensing -- the interval does)"
         )
 
     def manifest(self) -> dict:

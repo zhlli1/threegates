@@ -2,8 +2,10 @@
 
 Observed -> Statistical -> Practical -> Generalizable -> Decision-relevant.
 A claim is licensed at level L only if every necessary condition at L and
-below holds.  MDE <= delta is a retrospective design condition, never
-superiority evidence.  Generalizable requires sensitivity evidence (a
+below holds.  The interval decides practical licensing
+(LCB95 > delta); MDE vs delta is reported separately as a
+retrospective design-adequacy diagnostic -- never superiority
+evidence and not a necessary condition for the practical claim.  Generalizable requires sensitivity evidence (a
 declared estimand whose re-declaration does not reverse the pair, or an
 explicit user declaration); Decision-relevant additionally requires the
 Gate-3 validity inputs (target estimand, external validation, failure
@@ -26,6 +28,7 @@ class LicensedClaim:
     practical_superiority: bool | None
     fallback: str
     missing_for_next_level: str | None
+    design_adequacy: bool | None = None  # MDE <= delta; diagnostic only
 
     def to_dict(self) -> dict:
         return {
@@ -34,6 +37,7 @@ class LicensedClaim:
             "loser": self.loser,
             "statistical_evidence": self.statistical_evidence,
             "practical_superiority": self.practical_superiority,
+            "design_adequacy_mde_le_delta": self.design_adequacy,
             "fallback": self.fallback,
             "missing_for_next_level": self.missing_for_next_level,
         }
@@ -57,19 +61,18 @@ def license_pair(pair, *, delta: float,
     else:
         winner, loser, lo, hi = pair.b, pair.a, -pair.ci_hi, -pair.ci_lo
     statistical = bool(lo > 0)
-    practical = bool(lo > delta and pair.mde is not None and pair.mde <= delta)
+    practical = bool(lo > delta)  # interval decides; MDE reported separately
+    design_adequacy = None if pair.mde is None else bool(pair.mde <= delta)
     if not statistical:
         return LicensedClaim(
             "Observed", winner, loser, False, False,
             f"Inconclusive: {winner} scored above {loser} in this run, but "
             "the paired interval includes zero; report the observed scores "
             "conditional on the stated protocol, not a ranking.",
-            "a paired interval excluding zero (Statistical)")
+            "a paired interval excluding zero (Statistical)",
+            design_adequacy=design_adequacy)
     if not practical:
-        if lo > delta:
-            why = ("the interval clears delta but retrospective MDE exceeds "
-                   "delta, so the design condition fails")
-        elif hi <= delta:
+        if hi <= delta:
             why = "the interval excludes zero but lies entirely at or below delta"
         else:
             why = "the interval excludes zero but crosses delta (LCB <= delta)"
@@ -78,12 +81,15 @@ def license_pair(pair, *, delta: float,
             f"Design-conditional nonzero difference: {winner} exceeds "
             f"{loser}, but practical superiority at delta={delta} is not "
             f"licensed ({why}); report nonzero but practically unresolved.",
-            "LCB95(delta-difference) > delta with retrospective MDE <= delta "
-            "(Practical)")
+            "LCB95(delta-difference) > delta (Practical; MDE vs delta "
+            "is a separate design-adequacy diagnostic)",
+            design_adequacy=design_adequacy)
     if sensitivity_robust is not True:
-        missing = ("sensitivity evidence: declare the estimand and show "
-                   "defensible re-declarations (mixture/protocol/judge/seed) "
-                   "do not reverse the pair"
+        missing = ("sensitivity evidence over the claimed scope: declare the "
+                   "strata/estimands covered and show defensible "
+                   "re-declarations (mixture/protocol/judge/seed) within "
+                   "that coverage do not reverse the pair; outside the "
+                   "covered scope Generalizable is not licensed"
                    if sensitivity_robust is None else
                    "sensitivity robustness: a defensible re-declaration "
                    "reverses this pair")
@@ -91,7 +97,8 @@ def license_pair(pair, *, delta: float,
             "Practical", winner, loser, True, True,
             f"{winner} beats {loser} by more than delta={delta} under the "
             "stated design/mixture only; a general ranking is not licensed.",
-            missing + " (Generalizable)")
+            missing + " (Generalizable)",
+            design_adequacy=design_adequacy)
     validity_missing = []
     if not target_estimand:
         validity_missing.append("declared target estimand")
@@ -102,10 +109,12 @@ def license_pair(pair, *, delta: float,
     if validity_missing:
         return LicensedClaim(
             "Generalizable", winner, loser, True, True,
-            f"{winner} beats {loser} across the declared defensible designs; "
+            f"{winner} beats {loser} across the sensitivity-covered designs "
+            f"only (strata/estimands examined); "
             "restrict the claim to the benchmark outcome — no deployment "
             "claim is licensed.",
-            "; ".join(validity_missing) + " (Decision-relevant)")
+            "; ".join(validity_missing) + " (Decision-relevant)",
+            design_adequacy=design_adequacy)
     return LicensedClaim(
         "Decision-relevant", winner, loser, True, True,
         f"Adopting {winner} over {loser} for the declared target use is "

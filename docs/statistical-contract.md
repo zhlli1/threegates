@@ -237,8 +237,9 @@ mechanically to the strongest licensed level, whose fallback sentence
 the report states. Statistical evidence (interval excludes zero) and
 practical superiority (LCB95(Δ) > δ) are separate judgments; an
 interval excluding zero with LCB95 ≤ δ licenses only a
-design-conditional nonzero difference. MDE ≤ δ is a retrospective
-design condition, never superiority evidence. Generalizable requires
+design-conditional nonzero difference. MDE vs δ is reported separately as a retrospective
+design-adequacy diagnostic: never superiority evidence and not a
+necessary condition for Practical (the interval decides). Generalizable requires
 sensitivity evidence (stratum-macro re-declaration computed by the tool
 when strata are declared, else an explicit caller declaration);
 Decision-relevant additionally requires caller-declared target

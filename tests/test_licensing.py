@@ -22,7 +22,10 @@ def test_levels_and_crossing_delta():
     c = license_pair(pair(0.01, 0.03), delta=0.05)  # entirely below delta
     assert c.level == "Statistical"
     c = license_pair(pair(0.06, 0.10, mde=0.09), delta=0.05)  # MDE fails
-    assert c.level == "Statistical"
+    # interval decides practical licensing; MDE is design adequacy only
+    assert c.level == "Practical" and c.practical_superiority
+    assert c.design_adequacy is False
+    assert c.to_dict()["design_adequacy_mde_le_delta"] is False
     c = license_pair(pair(0.06, 0.10), delta=0.05)
     assert c.level == "Practical" and "sensitivity" in c.missing_for_next_level
     c = license_pair(pair(0.06, 0.10), delta=0.05, sensitivity_robust=True)

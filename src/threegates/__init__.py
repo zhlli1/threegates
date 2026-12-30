@@ -83,6 +83,7 @@ def audit(
             failure_costs=failure_costs)
         pair.statistical_evidence = lic.statistical_evidence
         pair.practical_superiority = lic.practical_superiority
+        pair.design_adequacy = lic.design_adequacy
         pair.licensed_level = lic.level
         pair.winner = lic.winner
         pair.fallback = lic.fallback
