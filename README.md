@@ -99,7 +99,7 @@ works on long-table CSVs from any source.
 If you use threegates in research, please cite the paper and the software
 version you used (each report's `manifest.json` records it):
 
-> Li, Z. *Three Gates, Applied: An Empirical Audit of a Public Agent
+> Li, Z. *Three Gates, Applied: An Evidence-to-Claim Audit of a Public Agent
 > Leaderboard.* 2027. Software: threegates, https://github.com/OWNER/threegates
 
 ## License

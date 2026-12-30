@@ -10,7 +10,7 @@ license: MIT
 repository-code: "https://github.com/OWNER/threegates"
 references:
   - type: article
-    title: "Three Gates, Applied: An Empirical Audit of a Public Agent Leaderboard"
+    title: "Three Gates, Applied: An Evidence-to-Claim Audit of a Public Agent Leaderboard"
     authors:
       - family-names: Li
         given-names: Zhi
